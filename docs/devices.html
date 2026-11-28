@@ -188,20 +188,20 @@
                   <td>stock RK3566 U-Boot on the card, no SPL</td>
                 </tr>
                 <tr>
-                  <td>RAM choice at build</td>
-                  <td><code>H700_RAM</code> DDR4/DDR3</td>
+                  <td>RAM type</td>
+                  <td>build target <code>H700_DDR4</code> or <code>H700_DDR3</code></td>
                   <td>same</td>
                   <td>same</td>
-                  <td>not applicable</td>
-                  <td>not applicable</td>
+                  <td>not applicable (<code>T618</code>)</td>
+                  <td>not applicable (<code>RK3566</code>)</td>
                 </tr>
                 <tr>
-                  <td>Panel choice at build</td>
-                  <td><code>RG34XXSP_DTB</code></td>
-                  <td><code>RG35XXH_DTB</code></td>
-                  <td><code>RG35XXSP_DTB</code></td>
+                  <td>Panel revision</td>
+                  <td>which <code>.dtb</code> you copy to <code>dtb.img</code> (<code>...-sp</code> or <code>...-sp-v2-panel</code>)</td>
+                  <td>which <code>.dtb</code> you copy (<code>...-h</code> or <code>...-h-rev6-panel</code>)</td>
+                  <td>which <code>.dtb</code> you copy (<code>...-sp</code> or <code>...-sp-rev6-panel</code>)</td>
                   <td>not applicable</td>
-                  <td><code>MINILOONG_DTB</code></td>
+                  <td>not applicable</td>
                 </tr>
                 <tr>
                   <td>GameCube</td>
@@ -213,11 +213,17 @@
                 </tr>
                 <tr>
                   <td>Device tree file</td>
-                  <td><code>dtb.img</code></td>
-                  <td><code>dtb.img</code></td>
-                  <td><code>dtb.img</code></td>
-                  <td><code>device_trees/ums512-rg-rotate.dtb</code></td>
-                  <td><code>miniloong.dtb</code>, set in the <code>FDT</code> line of <code>extlinux.conf</code></td>
+                  <td><code>dtb.img</code>, copied from <code>device_trees/sun50i-h700-anbernic-rg34xx-sp.dtb</code></td>
+                  <td><code>dtb.img</code>, copied from <code>device_trees/sun50i-h700-anbernic-rg35xx-h.dtb</code></td>
+                  <td><code>dtb.img</code>, copied from <code>device_trees/sun50i-h700-anbernic-rg35xx-sp.dtb</code></td>
+                  <td><code>dtb.img</code>, copied from <code>device_trees/ums512-rg-rotate.dtb</code></td>
+                  <td><code>dtb.img</code>, copied from <code>miniloong.dtb</code></td>
+                </tr>
+                <tr>
+                  <td>Image</td>
+                  <td colspan="3"><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code> (one image for all three)</td>
+                  <td><code>rg-rotate-rgos.img</code></td>
+                  <td><code>miniloong-rgos.img</code></td>
                 </tr>
               </tbody>
             </table>
@@ -242,7 +248,7 @@
               the stick axes and L3/R3 are unbound, and fast-forward and rewind
               move to <strong>Menu + Up</strong> and
               <strong>Menu + Down</strong>. See
-              <a href="controls.html">CONTROLS.md</a>.
+              <a href="controls.html">Controls and hotkeys</a>.
             </li>
             <li>
               Because the H700 image is MBR, there is no
@@ -253,34 +259,45 @@
               The Rotate boots Android from internal storage when the card's
               U-Boot cannot start Linux. See
               <a href="rg-rotate.html">RG Rotate</a> and
-              <a href="troubleshooting.html">TROUBLESHOOTING.md</a>.
+              <a href="troubleshooting.html">Troubleshooting</a>.
             </li>
           </ul>
           <h2 id="panel-revisions-and-ram-types">
-            Panel revisions and RAM types
+            Panel revisions, RAM types and dtb.img
           </h2>
           <p>
-            For the three H700 consoles two independent choices decide whether
-            the screen works:
+            RG OS is built per chipset, and no image ships a
+            <code>dtb.img</code>. After flashing, copy the <code>.dtb</code>
+            of your console from <code>device_trees/</code> to the root of the
+            boot partition and rename the copy to <code>dtb.img</code> (RG
+            Rotate: <code>ums512-rg-rotate.dtb</code>; MiniLoong:
+            <code>miniloong.dtb</code>). The console does not boot without it.
+            For the three H700 consoles two independent choices decide
+            whether the screen works:
           </p>
           <ol>
             <li>
-              <strong>RAM type</strong> (<code>DDR4</code> default, or
-              <code>DDR3</code>). A mismatch is a black screen with nothing
-              written to the card.
+              <strong>RAM type</strong>: the <code>H700_DDR4</code> or the
+              <code>H700_DDR3</code> image. A mismatch is a black screen with
+              nothing written to the card.
             </li>
             <li>
-              <strong>Panel revision</strong>: standard device tree, or the
+              <strong>Panel revision</strong>: the standard device tree, or the
               alternate tree (<code>-v2-panel</code> on the RG34XXSP,
-              <code>-rev6-panel</code> on the RG35XX H and SP). A wrong choice
-              gives a black or garbled screen, but the card still boots far
-              enough to write <code>rgos-initramfs.txt</code>.
+              <code>-rev6-panel</code> on the RG35XX H and SP), copied as
+              <code>dtb.img</code>. A wrong choice gives a black or garbled
+              screen, but the card still boots far enough to write
+              <code>rgos-initramfs.txt</code>. Swap the file; no rebuild is
+              needed.
             </li>
           </ol>
           <p>
             With an unknown console, try the four combinations. The RAM type
             matters only for fresh images; offline updates reuse the U-Boot
-            already on the card.
+            already on the card and keep your <code>dtb.img</code>. A device
+            tree of another console boots RG OS as an RG35XX H; put the console
+            id in <code>rgos-device.txt</code> on the boot partition to force
+            one.
           </p>
         </article>
         <div class="pn">

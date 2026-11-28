@@ -239,15 +239,18 @@
             installer exits.
           </p>
           <h2 id="build">Build</h2>
-          <pre><code>sudo ./build.sh rg34xxsp installer      # out/rg34xxsp-rgos-installer.img
-sudo ./build.sh all installer           # all five devices
+          <pre><code>sudo ./build.sh H700_DDR4 installer     # out/h700-ddr4-rgos-installer.img
+sudo ./build.sh all installer           # all four chipsets
 </code></pre>
           <p>
             It takes the same environment variables as a normal image (<a
               href="building.html"
-              >BUILDING.md</a
+              >Build options</a
             >). Write the <code>.img</code> to the whole card like any other
-            image (<a href="getting-started.html">GETTING-STARTED.md</a>).
+            image (<a href="getting-started.html">Getting started</a>). Like every RG OS image it ships without a
+            <code>dtb.img</code>: copy your console\'s <code>.dtb</code> to the
+            root of the boot partition as <code>dtb.img</code> before the first
+            boot (<a href="building.html#chipsets">which file</a>).
           </p>
           <h2 id="the-install-screen">The install screen</h2>
           <p>

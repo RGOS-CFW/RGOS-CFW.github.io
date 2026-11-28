@@ -78,100 +78,225 @@
           </h1>
           <nav class="otp" aria-label="On this page">
             <b>On this page</b><a href="#run-it">Run it</a
+            ><a href="#inputs">Inputs</a
+            ><a href="#what-you-get">What you get</a
+            ><a href="#after-you-download">After you download</a
             ><a href="#runner-requirements">Runner requirements</a
             ><a href="#important">Important</a
             ><a href="#building-locally">Building locally</a>
           </nav>
           <p>
-            The workflow at
-            <code>.github/workflows/build-rgos.yml</code> manually builds either
-            a flashable disk image (<code>.img</code>) or an on-device update
-            package (<code>.tar</code>) for the
-            <strong>Anbernic RG34XXSP</strong>, <strong>RG35XX H</strong>,
-            <strong>RG35XX SP</strong>,
-            <strong>RG Rotate</strong> and <strong>MiniLoong Pocket 1</strong> (<code>build.sh</code>: a Debian arm64
-            rootfs on each device's stock ROCKNIX image).
+            The workflow at <code>.github/workflows/build-rgos.yml</code>
+            manually builds a flashable disk image (<code>.img</code>), a
+            <a href="installer.html">first-boot installer</a> image or an
+            on-device update package (<code>.tar</code>). It builds per
+            <strong>chipset</strong> (<code>build.sh</code>: a Debian arm64
+            rootfs on the stock ROCKNIX image of that chipset): the H700 images
+            cover the <strong>RG34XXSP</strong>, <strong>RG35XX H</strong> and
+            <strong>RG35XX SP</strong>, plus the <strong>RG Rotate</strong>
+            and the <strong>MiniLoong Pocket 1</strong>.
           </p>
           <h2 id="run-it">Run it</h2>
           <ol>
             <li>
-              Push this repository to GitHub with the workflow file included.
+              Push or fork this repository on GitHub with the workflow file
+              included.
             </li>
             <li>
               Open
-              <strong
-                >Actions → Build RGOS image or update → Run workflow</strong
-              >.
+              <strong>Actions → Build RGOS image or update → Run workflow</strong>.
             </li>
             <li>
-              Choose the <code>device</code> (<code>rg34xxsp</code>,
-              <code>rg35xxh</code>, <code>rg35xxsp</code>,
-              <code>rg-rotate</code>, <code>miniloong</code> or <code>all</code>) and
-              <code>img</code>, <code>installer</code> or <code>update-tar</code>. - <code>img</code>:
-              artifact
+              Choose the <code>device</code> (the chipset) and the
+              <code>artifact</code>, adjust the other inputs below if you
+              need to, and start the run.
+            </li>
+            <li>
+              When the run succeeds, open its summary and download the
+              artifact under <strong>Artifacts</strong>.
+            </li>
+          </ol>
+          <h2 id="inputs">Inputs</h2>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr><th>Input</th><th>Default</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>device</code></td>
+                  <td><code>h700-ddr4</code></td>
+                  <td>
+                    <code>h700-ddr4</code>, <code>h700-ddr3</code>,
+                    <code>rg-rotate</code>, <code>miniloong</code> or
+                    <code>all</code> (all four, one after the other). H700
+                    images cover the RG34XXSP, RG35XX H and RG35XX SP. Pick the
+                    RAM type of your console: the stock U-Boot is RAM-specific
+                    and the wrong one is a black screen
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>artifact</code></td>
+                  <td><code>img</code></td>
+                  <td>
+                    <code>img</code> (disk image), <code>installer</code>
+                    (first-boot installer image) or <code>update-tar</code>
+                    (offline update)
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>build_id</code></td>
+                  <td>UTC timestamp</td>
+                  <td>
+                    Optional build ID, 1 to 64 letters, digits, dots,
+                    underscores or hyphens. It is the <code>id</code> of an
+                    update tar and part of the artifact name
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>build_psx</code></td>
+                  <td>on</td>
+                  <td>Builds the PlayStation core from source (slow under emulation); off skips it (<code>PSX_REPO=none</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>build_gc</code></td>
+                  <td>on</td>
+                  <td>
+                    Builds the GameCube core (Dolphin libretro) for the RG
+                    Rotate and H700 builds (very slow under emulation); off
+                    skips it (<code>GC_REPO=none</code>, see
+                    <a href="systems.html#nintendo-gamecube">Nintendo GameCube</a>)
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>update_extlinux</code></td>
+                  <td>off</td>
+                  <td><code>update-tar</code> only: also include <code>extlinux.conf</code> in the update</td>
+                </tr>
+                <tr>
+                  <td><code>portmaster</code></td>
+                  <td>on</td>
+                  <td>
+                    Preinstalls PortMaster and the libraries its LOVE runtime
+                    needs, such as <code>libopenal1</code>; off builds without
+                    it (<a href="ports.html">Native Linux ports</a>)
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>extra_pkgs</code></td>
+                  <td>empty</td>
+                  <td>Extra Debian packages (space separated) to install in the image, for a library a port reports as missing</td>
+                </tr>
+                <tr>
+                  <td><code>rocknix_url</code></td>
+                  <td>empty</td>
+                  <td>Overrides the stock base image URL; not allowed with <code>device=all</code>, because every chipset has its own base image</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            There is no RAM or panel input any more. The RAM type is part of
+            <code>device</code>, and the panel revision is chosen on the card
+            afterwards by the <code>dtb.img</code> you copy (see below). Other
+            build options (core versions in <code>cores.conf</code>,
+            <code>COMPACT_IMAGE</code>, and so on) are not workflow inputs:
+            commit them to the repository you run the workflow on. The
+            pinned versions in <code>cores.conf</code> are what the run builds
+            (<a href="building.html#core-versions">Core versions</a>).
+          </p>
+          <h2 id="what-you-get">What you get</h2>
+          <ul>
+            <li>
+              <code>img</code>: artifact
               <code>rgos-&lt;device&gt;-&lt;id&gt;-img</code> containing
-              <code>&lt;device&gt;-rgos.img.gz</code> (gunzip it, then flash).
-              The run checks that partition 1 carries the
-              <code>RGOS</code> label (renamed from the stock
-              <code>ROCKNIX</code>), <code>extlinux.conf</code> has
-              <code>rdinit=/rgos-init</code>, and then the device-specific part:
-              RG Rotate = partition 3 is <code>uboot</code> (GPT); RG34XXSP =
-              MBR image with <code>dtb.img</code> present; MiniLoong Pocket 1 = MBR
-              image whose <code>extlinux.conf</code> loads <code>miniloong.dtb</code>. -
+              <code>&lt;device&gt;-rgos.img.gz</code> (for example
+              <code>h700-ddr4-rgos.img.gz</code>). The run checks that
+              partition 1 carries the <code>RGOS</code> label (renamed from the
+              stock <code>ROCKNIX</code>), that <code>SYSTEM</code>,
+              <code>rgos-initrd.cpio</code> and
+              <code>extlinux/extlinux.conf</code> are present and that
+              <code>extlinux.conf</code> has <code>rdinit=/rgos-init</code>.
+              Then the chipset part: the RG Rotate is GPT with partition 3 named
+              <code>uboot</code>; the H700 and MiniLoong images are MBR; an
+              H700 image has <code>device_trees/*.dtb</code> and
+              <strong>no</strong> <code>dtb.img</code>. With
+              <code>portmaster</code> on it also checks that
+              <code>libopenal.so.1</code> and the PortMaster seed are in
+              <code>SYSTEM</code>.
+            </li>
+            <li>
               <code>installer</code>: artifact
               <code>rgos-&lt;device&gt;-&lt;id&gt;-installer</code> containing
               <code>&lt;device&gt;-rgos-installer.img.gz</code>, the
-              <a href="installer.html">first-boot installer</a> image (the run
-              checks that <code>rgos-installer</code> is in its system). -
-              <code>update-tar</code>:
-              <code>rgos-update-&lt;device&gt;-&lt;id&gt;.tar</code> (manifest
-              device is the one you chose: <code>rg-rotate</code>,
-              <code>rg34xxsp</code>, <code>rg35xxh</code> or
-              <code>rg35xxsp</code> or <code>miniloong</code>; SHA-256 checked). Tick
-              <em>update_extlinux</em> to include <code>extlinux.conf</code>.
+              <a href="installer.html">first-boot installer</a> image. The run
+              checks the payload (<code>rgos-payload/manifest.json</code> and the
+              SHA-256 of every archive), that the image is not already marked
+              as installed, and that <code>rgos-installer</code> and
+              <code>libopenal.so.1</code> are in its system.
             </li>
             <li>
-              For <code>rg34xxsp</code>, <code>rg35xxh</code> and
-              <code>rg35xxsp</code> pick <code>h700_ram</code> (<code
-                >DDR4</code
-              >
-              default, <code>DDR3</code> for consoles with LPDDR3; the stock
-              U-Boot is RAM-specific, the wrong one is a black screen) and
-              <code>h700_panel</code> (<code>standard</code>, or
-              <code>alt</code> for the <code>-v2-panel</code> /
-              <code>-rev6-panel</code> device tree). Both are ignored for
-              <code>rg-rotate</code>. Optionally provide a build ID, turn off
-              <em>build_psx</em> (skips the slow emulated PlayStation core
-              build), turn off <em>portmaster</em> (builds without the
-              preinstalled PortMaster, see <code>docs/PORTS.md</code>), turn off
-              <em>build_gc</em> (skips the GameCube core (RG Rotate and H700 builds), see
-              <code>docs/GAMECUBE.md</code>) or override
-              <em>rocknix_url</em> (not with <code>device=all</code>: each
-              device has its own stock image). <em>extra_pkgs</em> takes extra
-              Debian packages (space separated) to install in the image, for a
-              library a port reports as missing.
+              <code>update-tar</code>: artifact
+              <code>rgos-&lt;device&gt;-&lt;id&gt;-update-tar</code> containing
+              <code>rgos-update-&lt;device&gt;-&lt;id&gt;.tar</code>. The manifest
+              <code>device</code> is the chipset you chose
+              (<code>h700-ddr3</code>, <code>h700-ddr4</code>,
+              <code>rg-rotate</code> or <code>miniloong</code>) and must match
+              the console it is installed on; the build id and every file's
+              SHA-256 are verified. Tick <em>update_extlinux</em> to include
+              <code>extlinux.conf</code>. See
+              <a href="updates.html">Offline updates</a>.
+            </li>
+          </ul>
+          <p>
+            With <code>device=all</code> you get all four images (or
+            installers, or tars) in one artifact.
+          </p>
+          <h2 id="after-you-download">After you download</h2>
+          <ol>
+            <li>
+              Unzip the artifact and <code>gunzip</code> the
+              <code>.img.gz</code>.
             </li>
             <li>
-              When the run succeeds, open its summary and download the artifact
-              under <strong>Artifacts</strong>.
+              Flash the <code>.img</code> to the whole card
+              (<a href="install-guide.html">Install guide</a>). For the RG
+              Rotate flash the SPL first
+              (<a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>).
+            </li>
+            <li>
+              <strong>Copy your console's device tree.</strong> Every image
+              ships without <code>dtb.img</code>. Copy the <code>.dtb</code> of
+              your console from <code>device_trees/</code> (the MiniLoong's
+              <code>miniloong.dtb</code> is on the boot partition) to the root
+              of the <code>RGOS</code> drive and rename the copy to
+              <code>dtb.img</code>. The names are in
+              <a href="building.html#chipsets">Chipsets and device trees</a>
+              and on the card in <code>device_trees/README.txt</code> (H700) or
+              <code>dtb-README.txt</code>. Without <code>dtb.img</code> the
+              console does not boot.
             </li>
           </ol>
           <p>
-            The workflow installs debootstrap, qemu-user-static and the
-            partitioning tools, frees runner disk space, runs
-            <code>./build.sh &lt;device&gt; image|update</code>, and validates
-            the result. Update tar files are checked against the SHA-256 hashes
-            in <code>manifest.json</code>. Artifacts are retained for 14 days.
+            An update <code>.tar</code> is different: it is copied to the
+            <code>update/</code> folder of the ROMS partition and keeps the
+            <code>dtb.img</code> that is already on the card.
           </p>
           <h2 id="runner-requirements">Runner requirements</h2>
           <p>
-            The build is large and can take hours. GitHub-hosted runners have
-            limited free disk space; the Debian rootfs plus the downloaded
-            ROCKNIX image may exceed it. If a run fails with
-            <code>No space left on device</code> or is killed for memory
-            pressure, use a Linux self-hosted runner with substantial free disk
-            space (suggested: 50+ GB free disk and 16+ GB RAM), or adapt the
-            workflow to provision more storage.
+            The build is large and can take hours (the job times out after six
+            hours). The workflow frees disk space on the hosted runner, then
+            installs debootstrap, qemu-user-static, squashfs-tools and the
+            partitioning tools. GitHub-hosted runners have limited disk space:
+            the Debian rootfs plus the downloaded ROCKNIX image can exceed it.
+            If a run fails with <code>No space left on device</code> or is
+            killed for memory pressure, use a Linux self-hosted runner with
+            substantial free disk space (suggested: 50+ GB free disk and 16+ GB
+            RAM), or adapt the workflow to provision more storage.
+            <code>device=all</code> builds the chipsets one after the other and
+            needs roughly twice the disk space. Switching off
+            <code>build_psx</code> and <code>build_gc</code> shortens a run a
+            lot.
           </p>
           <h2 id="important">Important</h2>
           <ul>
@@ -186,66 +311,37 @@
             </li>
             <li>
               The workflow runs only when manually started; it does not build on
-              every push.
+              every push. Runs of the same branch queue up instead of cancelling
+              each other.
+            </li>
+            <li>
+              Artifacts are kept for 14 days and are not compressed a second
+              time (the images are already gzipped).
             </li>
           </ul>
           <h2 id="building-locally">Building locally</h2>
           <p>
-            <code
-              >./build.sh &lt;rg34xxsp|rg35xxh|rg35xxsp|rg-rotate|miniloong|all&gt;
-              [image|update]</code
-            >
-            from the repository root, using <code>sudo</code> when it is not
-            already root. <strong>A device is required</strong>:
-            <code>sudo ./build.sh</code> on its own only prints the usage text
-            and does nothing. Output goes to
-            <code>out/</code> (<code>rg34xxsp-rgos.img</code>,
-            <code>rg-rotate-rgos.img</code>); each device has its own work
-            directory under <code>work/&lt;device&gt;/</code>.
-            <code>all</code> builds the devices one after the other and needs
-            roughly twice the disk space.
+            <code>sudo ./build.sh &lt;H700_DDR4|H700_DDR3|T618|RK3566|all&gt;
+            [image|installer|update]</code>
+            from the repository root. <strong>A chipset is required</strong>:
+            <code>./build.sh</code> on its own only prints the usage text and
+            does nothing. Output goes to <code>out/</code>
+            (<code>h700-ddr4-rgos.img</code>, <code>rg-rotate-rgos.img</code>,
+            and so on); each chipset has its own work directory under
+            <code>work/&lt;chipset&gt;/</code>. The environment variables, the
+            image-size options, <code>build-cores.sh</code>, and
+            <code>cores.conf</code> are all in
+            <a href="building.html">Build options</a>.
           </p>
           <p>
-            RG34XXSP specifics (see the header of <code>build.sh</code>): the
-            base is the stock ROCKNIX H700 image (<code
-              >ROCKNIX-H700.aarch64-&lt;release&gt;-DDR4.img.gz</code
-            >
-            from the ROCKNIX releases; <code>H700_RAM=DDR3</code> /
-            <code>ROCKNIX_H700_VERSION=&lt;tag&gt;</code> /
-            <code>ROCKNIX_URL=&lt;url&gt;</code> change it). The image has an
-            MBR, so there is no <code>uboot</code> partition and no SPL to
-            flash; the build copies
-            <code>device_trees/sun50i-h700-anbernic-rg34xx-sp.dtb</code> to
-            <code>dtb.img</code> (<code
-              >RG34XXSP_DTB=sun50i-h700-anbernic-rg34xx-sp-v2-panel</code
-            >
-            for the v2 panel) and then removes <code>device_trees/</code>, so
-            <code>dtb.img</code> is the only device tree on the RGOS partition.
-            The ROMS partition is created on first boot as partition 3.
-          </p>
-          <p>
-            RG35XX SP specifics: same stock ROCKNIX H700 image as the RG34XXSP
-            and RG35XX H. The build copies
-            <code>device_trees/sun50i-h700-anbernic-rg35xx-sp.dtb</code> to
-            <code>dtb.img</code> (<code
-              >RG35XXSP_DTB=sun50i-h700-anbernic-rg35xx-sp-rev6-panel</code
-            >
-            if the screen shows garbage; if the dtb name is not in the stock
-            image the build stops and lists the ones that are). The screen is
-            640x480, so it uses the RG35XX H's 720x540 menu layout and startup
-            video. It has no analog sticks (and no L2/R2 or L3/R3), so it does
-            not share the RG34XXSP's / RG35XX H's input setup: the image carries
-            its own <code>config/retroarch-rg35xxsp.cfg</code> (stick axes and
-            L3/R3 unbound, fast-forward on MENU+UP and rewind on MENU+DOWN
-            instead of the triggers) and
-            <code>/etc/rgos/input-rg35xxsp.json</code> with
-            <code>"analog": false</code>, so the input hub publishes no axes. It
-            never falls back to the RG34XXSP's RetroArch config.
-          </p>
-          <p>
-            See also: <a href="building.html">BUILDING.md</a> for all
-            environment variables, <a href="updates.html">UPDATES.md</a> for
-            installing an update tar.
+            See also: <a href="updates.html">Offline updates</a> for installing
+            an update tar, and the console pages
+            (<a href="rg34xxsp.html">RG34XXSP</a>,
+            <a href="rg35xxh.html">RG35XX H</a>,
+            <a href="rg35xxsp.html">RG35XX SP</a>,
+            <a href="rg-rotate.html">RG Rotate</a>,
+            <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>) for the
+            per-console details.
           </p>
         </article>
         <div class="pn">

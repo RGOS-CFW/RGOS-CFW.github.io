@@ -90,8 +90,7 @@
             initramfs from the FAT boot partition. An update replaces files on
             that partition: <code>SYSTEM</code> (and its <code>.md5</code>),
             <code>rgos-initrd.cpio</code>, and optionally <code>KERNEL</code>,
-            the device tree (<code>device_trees/ums512-rg-rotate.dtb</code> on
-            the RG Rotate; <code>dtb.img</code> on the three H700 consoles) and
+            the device tree of the RG Rotate or MiniLoong Pocket 1 (on the H700 chipsets the <code>dtb.img</code> you copied is never replaced) and
             <code>extlinux/extlinux.conf</code>.
           </p>
           <h2 id="what-an-update-does-and-does-not-touch">
@@ -101,26 +100,36 @@
             An update only replaces system files on the boot partition. Your
             ROMS partition (games, saves, states, BIOS, artwork, music,
             favourites) is never modified. Updates do not replace the U-Boot
-            already on the card, so changing the RAM type or panel of an H700
-            console needs a new image (<a href="troubleshooting.html"
-              >TROUBLESHOOTING.md</a
-            >).
+            already on the card and keep your <code>dtb.img</code>, so changing
+            the RAM type of an H700 console needs a new image (the other
+            chipset; <a href="troubleshooting.html">Troubleshooting</a>). A
+            different panel only needs another <code>dtb.img</code>.
           </p>
           <h2 id="build">Build</h2>
           <p>
-            A device is always required (<code>./build.sh</code> alone does
-            nothing); an update only installs on the device it was built for.
+            A chipset is always required (<code>./build.sh</code> alone does
+            nothing); an update only installs on the chipset it was built for.
+            The manifest <code>device</code> is the chipset
+            (<code>h700-ddr4</code>, <code>h700-ddr3</code>,
+            <code>rg-rotate</code> or <code>miniloong</code>) and must match
+            <code>/etc/rgos-chipset</code> on the console; the tar name carries
+            it too, and an update folder that holds the tars of several
+            chipsets is fine: the right one is picked.
           </p>
-          <pre><code>sudo ./build.sh rg34xxsp update                       # pack out/rgos-update-rg34xxsp-&lt;id&gt;.tar
-sudo ./build.sh rg35xxh update                        # pack out/rgos-update-rg35xxh-&lt;id&gt;.tar
-sudo ./build.sh rg35xxsp update                       # pack out/rgos-update-rg35xxsp-&lt;id&gt;.tar
+          <pre><code>sudo ./build.sh H700_DDR4 update                      # pack out/rgos-update-h700-ddr4-&lt;id&gt;.tar
+sudo ./build.sh H700_DDR3 update                      # pack out/rgos-update-h700-ddr3-&lt;id&gt;.tar
 sudo ./build.sh rg-rotate update                      # pack out/rgos-update-rg-rotate-&lt;id&gt;.tar
-sudo ./build.sh miniloong update                     # pack out/rgos-update-miniloong-&lt;id&gt;.tar
-sudo ./build.sh all update                            # all five, with the same id
-UPDATE_ID=2026.11-rc1 sudo -E ./build.sh rg34xxsp update   # custom id (default: timestamp)
-UPDATE_EXTLINUX=1 sudo -E ./build.sh rg34xxsp update       # also include extlinux.conf
-UPDATE_DTB=1 sudo -E ./build.sh rg34xxsp update            # also include dtb.img (H700 consoles; leave it out if you picked the v2-panel dtb by hand)
+sudo ./build.sh miniloong update                      # pack out/rgos-update-miniloong-&lt;id&gt;.tar
+sudo ./build.sh all update                            # all four, with the same id
+UPDATE_ID=2026.11-rc1 sudo -E ./build.sh H700_DDR4 update   # custom id (default: timestamp)
+UPDATE_EXTLINUX=1 sudo -E ./build.sh H700_DDR4 update       # also include extlinux.conf
 </code></pre>
+          <p>
+            The tar holds <code>SYSTEM</code> (and <code>SYSTEM.md5</code>)
+            and <code>rgos-initrd.cpio</code>. It never carries the H700
+            <code>dtb.img</code>. The same tar can be built in GitHub Actions
+            (<code>artifact</code> = <code>update-tar</code>).
+          </p>
           <h2 id="install">Install</h2>
           <ol>
             <li>
@@ -212,9 +221,9 @@ UPDATE_DTB=1 sudo -E ./build.sh rg34xxsp update            # also include dtb.im
             </li>
           </ul>
           <p>
-            See also: <a href="build-workflow.html">BUILD-WORKFLOW.md</a> for
+            See also: <a href="build-workflow.html">Build RGOS in GitHub Actions</a> for
             building the tar in GitHub Actions,
-            <a href="building.html">BUILDING.md</a> for every option.
+            <a href="building.html">Build options</a> for every option.
           </p>
         </article>
         <div class="pn">

@@ -102,29 +102,34 @@
                 <tr><td>Base image</td><td><code>AURKNIX-RK3566.aarch64-&lt;tag&gt;-Specific.img.gz</code> from AveyondFly/distribution_rocknix (default tag <code>20260809</code>)</td></tr>
                 <tr><td>Partition table</td><td>MBR; ROMS is created on first boot as partition 3</td></tr>
                 <tr><td>Bootloader</td><td>stock RK3566 U-Boot on the card, no SPL</td></tr>
-                <tr><td>Device tree</td><td><code>miniloong.dtb</code>, set in the <code>FDT</code> line of <code>extlinux/extlinux.conf</code></td></tr>
+                <tr><td>Device tree</td><td><code>miniloong.dtb</code>, copied by you to the root of the boot partition as <code>dtb.img</code>; <code>extlinux/extlinux.conf</code> loads <code>/dtb.img</code></td></tr>
                 <tr><td>Image</td><td><code>miniloong-rgos.img</code></td></tr>
               </tbody>
             </table>
           </div>
           <h2 id="build">Build</h2>
           <pre><code>sudo ./build.sh miniloong            # SD card image   -&gt; out/miniloong-rgos.img
-sudo ./build.sh miniloong installer  # first-boot installer image
-sudo ./build.sh miniloong update     # offline update tar
+sudo ./build.sh miniloong installer  # first-boot installer image -&gt; out/miniloong-rgos-installer.img
+sudo ./build.sh miniloong update     # offline update tar -&gt; out/rgos-update-miniloong-&lt;id&gt;.tar
 </code></pre>
           <p>
             Options: <code>ROCKNIX_RK3566_VERSION=&lt;release tag&gt;</code>,
             <code>MINILOONG_DTB=&lt;name without .dtb&gt;</code> (default
-            <code>miniloong</code>) and <code>ROCKNIX_URL=&lt;image .img.gz&gt;</code>.
+            <code>miniloong</code>; only used for the hint in
+            <code>dtb-README.txt</code>) and <code>ROCKNIX_URL=&lt;image .img.gz&gt;</code>. <code>RK3566</code> is
+            the same target as <code>miniloong</code>.
             See <a href="building.html">Build options</a>.
           </p>
           <h2 id="how-it-boots">How it boots</h2>
           <p>
             The Rockchip image selects its device tree with the
             <code>FDT</code> line of <code>extlinux/extlinux.conf</code>. The
-            build finds <code>miniloong.dtb</code> on the stock boot partition,
-            points that line at it, then applies the normal RG OS initramfs
-            patch. The Android on the internal storage is not touched; the
+            build points that line at <code>/dtb.img</code> (like every RG OS
+            image), leaves the stock device trees on the boot partition and
+            applies the normal RG OS initramfs patch. You copy
+            <code>miniloong.dtb</code> to the root of the boot partition as
+            <code>dtb.img</code> after flashing; <code>dtb-README.txt</code> on
+            the card says so. The Android on the internal storage is not touched; the
             Pocket 1 boots the card.
           </p>
           <h2 id="flash-and-first-boot">Flash and first boot</h2>
@@ -133,6 +138,13 @@ sudo ./build.sh miniloong update     # offline update tar
               Flash <code>miniloong-rgos.img</code> to the whole card (not to a
               partition) with balenaEtcher, Raspberry Pi Imager or
               <code>dd</code>, then eject it cleanly.
+            </li>
+            <li>
+              Copy <code>miniloong.dtb</code> (it is on the boot partition) to
+              the root of the boot partition (the <code>RGOS</code> drive) and
+              rename the copy to <code>dtb.img</code>. The console does not
+              boot without it; a black screen means a wrong
+              <code>dtb.img</code>.
             </li>
             <li>
               Insert the card and power on. On the first boot
@@ -180,7 +192,7 @@ sudo ./build.sh miniloong update     # offline update tar
             Differences from the H700 consoles
           </h2>
           <ul>
-            <li>No <code>dtb.img</code>, no DDR3/DDR4 choice, no panel revision choice.</li>
+            <li>Like every RG OS image it ships without <code>dtb.img</code> (you copy <code>miniloong.dtb</code>), but there is no DDR3/DDR4 choice and no panel revision choice.</li>
             <li>Mini-HDMI is not covered; <a href="hdmi.html">Mini-HDMI output</a> is H700 only.</li>
             <li>No GameCube core (it ships on the RG Rotate and the H700 consoles only).</li>
           </ul>
@@ -197,17 +209,17 @@ sudo ./build.sh miniloong update     # offline update tar
             Support is new and has not yet been verified on real hardware: the
             build was written without access to the base image. Check the first
             build log for the <code>Detecting the partition table</code> and
-            <code>device tree:</code> lines. If the image is not MBR, the build
+            <code>extlinux.conf now loads /dtb.img</code> lines. If the image is not MBR, the build
             stops with a message instead of producing a card whose ROMS
             partition would not be created.
           </p>
           <h2 id="troubleshooting">Troubleshooting</h2>
           <p>
             There is no RAM type or panel revision to choose. If the screen
-            stays black, open <code>extlinux/extlinux.conf</code> on the card's
-            FAT partition and check that the <code>FDT</code> line names
-            <code>miniloong.dtb</code> (the spelling matters) and that the file
-            exists on the card. If <code>rgos-initramfs.txt</code> was written,
+            stays black, check that <code>dtb.img</code> (a copy of <code>miniloong.dtb</code>)
+            is at the root of the card's FAT partition, then open
+            <code>extlinux/extlinux.conf</code> and check that the
+            <code>FDT</code> line is <code>/dtb.img</code>. If <code>rgos-initramfs.txt</code> was written,
             boot got as far as the initramfs: read it. If the menu never
             appears but that file exists, see the display driver note in
             <a href="troubleshooting.html#miniloong-pocket-1-black-screen">Troubleshooting</a>. If nothing was written,

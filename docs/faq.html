@@ -74,29 +74,32 @@
           <h1 id="faq">FAQ</h1>
           <p>
             <strong>Which devices are supported?</strong> RG34XXSP, RG35XX H,
-            RG35XX SP, RG Rotate and MiniLoong Pocket 1 (<a href="devices.html">DEVICES.md</a>).
+            RG35XX SP, RG Rotate and MiniLoong Pocket 1 (<a href="devices.html">Supported devices</a>).
           </p>
           <p>
-            <strong>Black screen on an H700 console.</strong> Almost always the
-            wrong RAM type (DDR4 vs DDR3) or panel revision. See
-            <a href="troubleshooting.html">TROUBLESHOOTING.md</a>.
+            <strong>Black screen on an H700 console.</strong> Almost always a
+            missing <code>dtb.img</code> (copy your console's <code>.dtb</code> to the boot
+            partition root as <code>dtb.img</code> after flashing), the wrong RAM
+            type (DDR4 vs DDR3 image) or the wrong panel revision (try the
+            <code>-panel</code> device tree). See
+            <a href="troubleshooting.html">Troubleshooting</a>.
           </p>
           <p>
             <strong>Where do my ROMs go?</strong>
             <code>&lt;ROMS&gt;/roms/&lt;system&gt;/</code>. See
-            <a href="systems.html">SYSTEMS.md</a>.
+            <a href="systems.html">Supported systems</a>.
           </p>
           <p>
             <strong>A system is missing from the menu.</strong> Its core is not
             installed in the image, or the build of that core failed. See
-            <a href="systems.html">SYSTEMS.md</a>.
+            <a href="systems.html">Supported systems</a>.
           </p>
           <p>
             <strong>A game starts then closes.</strong> Read
             <code>rgos-retroarch.txt</code> (or <code>rgos-native.txt</code> for
             ports) in the <code>logs</code> folder on the boot partition. A missing BIOS is a common cause (<a
               href="bios.html"
-              >BIOS.md</a
+              >BIOS files</a
             >).
           </p>
           <p>
@@ -107,12 +110,12 @@
             <strong>Does it support Wii?</strong> No. GameCube only, and on the
             RG Rotate and the H700 consoles (RG34XXSP, RG35XX H, RG35XX SP), not
             the MiniLoong. The H700 consoles are much weaker, so only light games
-            run well (<a href="systems.html#nintendo-gamecube">GAMECUBE.md</a>).
+            run well (<a href="systems.html#nintendo-gamecube">Nintendo GameCube</a>).
           </p>
           <p>
             <strong>Can I update without reflashing?</strong> Yes. Build an
             update <code>.tar</code> and put it in <code>update/</code> on the
-            ROMS partition (<a href="updates.html">UPDATES.md</a>).
+            ROMS partition (<a href="updates.html">Offline updates</a>).
           </p>
           <p>
             <strong>Does an update change my games and saves?</strong> No.
@@ -122,26 +125,26 @@
             <strong
               >Do I need to flash anything special on the RG Rotate?</strong
             >
-            Yes, the SPL, once (<a href="rg-rotate-spl.html">RG-ROTATE-SPL.md</a
+            Yes, the SPL, once (<a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a
             >).
           </p>
           <p>
             <strong>How do I get covers?</strong>
-            <a href="artwork.html">ARTWORK.md</a>.
+            <a href="artwork.html">Game artwork</a>.
           </p>
           <p>
             <strong>How do I run Linux ports?</strong> Use PortMaster from
             Tools, or drop <code>.sh</code> launchers or ARM64 / 32-bit ARM
             executables (any file name) in <code>roms/ports/</code> (<a
               href="ports.html"
-              >PORTS.md</a
+              >Native Linux ports</a
             >).
           </p>
           <p>
             <strong>Is the SSH password safe?</strong> The default is
             <code>rgos</code>; change it or switch SSH off (<a
               href="networking.html"
-              >NETWORKING.md</a
+              >Wi-Fi, Bluetooth and SSH</a
             >).
           </p>
           <p>

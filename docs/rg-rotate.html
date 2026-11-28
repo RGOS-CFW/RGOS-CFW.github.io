@@ -96,7 +96,7 @@
           <div class="tw">
             <table>
               <tbody>
-                <tr><td>Argument</td><td><code>rg-rotate</code></td></tr>
+                <tr><td>Build target</td><td><code>T618</code> (or <code>rg-rotate</code>)</td></tr>
                 <tr><td><code>/etc/rgos-device</code></td><td><code>rg-rotate</code></td></tr>
                 <tr><td>SoC</td><td>Unisoc T618 (Mali-G52 GPU)</td></tr>
                 <tr><td>Screen</td><td>720x720 (native size of the boot logo)</td></tr>
@@ -104,7 +104,7 @@
                 <tr><td>Partition table</td><td>GPT; partition 3 is the <code>uboot</code> partition</td></tr>
                 <tr><td>ROMS partition</td><td>created on first boot as partition 4</td></tr>
                 <tr><td>Bootloader</td><td>SPL flashed once from a PC, U-Boot on the card</td></tr>
-                <tr><td>Device tree</td><td><code>device_trees/ums512-rg-rotate.dtb</code></td></tr>
+                <tr><td>Device tree</td><td><code>device_trees/ums512-rg-rotate.dtb</code>, copied by you to the root of the boot partition as <code>dtb.img</code> (see <code>dtb-README.txt</code>)</td></tr>
                 <tr><td>Image</td><td><code>rg-rotate-rgos.img</code></td></tr>
               </tbody>
             </table>
@@ -128,7 +128,8 @@ RGOS_INITRD=0 sudo -E ./build.sh rg-rotate   # use ROCKNIX's own init instead of
             The GameCube core (Dolphin libretro) is compiled for this
             device and for the H700 consoles; the build is slow under qemu emulation. In GitHub
             Actions use the <code>build_gc</code> checkbox. There is no RAM
-            type or panel revision to choose. See
+            type or panel revision to choose. <code>T618</code> is the same
+            target as <code>rg-rotate</code>. See
             <a href="building.html">Build options</a>.
           </p>
           <h2 id="flash-and-first-boot">Flash and first boot</h2>
@@ -137,6 +138,12 @@ RGOS_INITRD=0 sudo -E ./build.sh rg-rotate   # use ROCKNIX's own init instead of
               Flash <code>rg-rotate-rgos.img</code> to the whole card (not to a
               partition) with balenaEtcher, Raspberry Pi Imager or
               <code>dd</code>, then eject it cleanly.
+            </li>
+            <li>
+              Copy <code>device_trees/ums512-rg-rotate.dtb</code> to the root
+              of the boot partition (the <code>RGOS</code> drive) and rename
+              the copy to <code>dtb.img</code>. The device does not boot
+              without it.
             </li>
             <li>
               Make sure the SPL has been flashed (above). Partition 3 of the

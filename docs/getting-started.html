@@ -88,7 +88,7 @@
           <ul>
             <li>
               A supported console: RG34XXSP, RG35XX H, RG35XX SP, RG Rotate or MiniLoong Pocket 1
-              (see <a href="devices.html">DEVICES.md</a>).
+              (see <a href="devices.html">Supported devices</a>).
             </li>
             <li>
               A microSD card. 16 GB or more is sensible; the rest of the card
@@ -102,8 +102,8 @@
               An RG OS image for your device
               (<code>&lt;device&gt;-rgos.img</code>), either built yourself (<a
                 href="building.html"
-                >BUILDING.md</a
-              >, <a href="build-workflow.html">BUILD-WORKFLOW.md</a>) or
+                >Build options</a
+              >, <a href="build-workflow.html">Build RGOS in GitHub Actions</a>) or
               provided by a release.
             </li>
           </ul>
@@ -120,46 +120,46 @@
               <tbody>
                 <tr>
                   <td><a href="rg34xxsp.html">RG34XXSP</a></td>
-                  <td><code>rg34xxsp-rgos.img</code></td>
-                  <td>RAM type (DDR4 or DDR3), panel revision</td>
+                  <td><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code></td>
+                  <td>RAM type (DDR4 or DDR3); then copy the console's <code>.dtb</code> as <code>dtb.img</code></td>
                 </tr>
                 <tr>
                   <td><a href="rg35xxh.html">RG35XX H</a></td>
-                  <td><code>rg35xxh-rgos.img</code></td>
-                  <td>RAM type, panel revision</td>
+                  <td><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code></td>
+                  <td>RAM type (DDR4 or DDR3); then copy the console's <code>.dtb</code> as <code>dtb.img</code></td>
                 </tr>
                 <tr>
                   <td><a href="rg35xxsp.html">RG35XX SP</a></td>
-                  <td><code>rg35xxsp-rgos.img</code></td>
-                  <td>RAM type, panel revision</td>
+                  <td><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code></td>
+                  <td>RAM type (DDR4 or DDR3); then copy the console's <code>.dtb</code> as <code>dtb.img</code></td>
                 </tr>
                 <tr>
                   <td><a href="rg-rotate.html">RG Rotate</a></td>
                   <td><code>rg-rotate-rgos.img</code></td>
                   <td>
-                    Flash the SPL once (<a href="rg-rotate-spl.html"
-                      >RG-ROTATE-SPL.md</a
-                    >)
+                    Flash the SPL once (<a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>), then copy <code>ums512-rg-rotate.dtb</code> as <code>dtb.img</code>
                   </td>
                 </tr>
                 <tr>
                   <td>MiniLoong Pocket 1</td>
                   <td><code>miniloong-rgos.img</code></td>
                   <td>
-                    Nothing to flash first; see
-                    <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+                    Nothing to flash first; copy <code>miniloong.dtb</code> as <code>dtb.img</code> (see
+                    <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>)
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            The three H700 consoles ship their U-Boot on the card, built for one
-            RAM type. A wrong choice gives a black screen. If you are unsure
-            which RAM type your console has, start with DDR4 (the default) and
-            use the table in
-            <a href="troubleshooting.html">TROUBLESHOOTING.md</a> if the screen
-            stays black.
+            The three H700 consoles share one image per RAM type and ship their
+            U-Boot on the card, built for one RAM type. A wrong choice gives a
+            black screen. If you are unsure which RAM type your console has,
+            start with DDR4 and use the table in
+            <a href="troubleshooting.html">Troubleshooting</a> if the screen
+            stays black. Which image to build, and the
+            <code>.dtb</code> to copy afterwards, are in
+            <a href="building.html#chipsets">Build options</a>.
           </p>
           <h2 id="2-flash-the-card">2. Flash the card</h2>
           <ol>
@@ -171,6 +171,17 @@
             <li>
               Eject the card cleanly. An unclean eject is a common cause of a
               card that does not boot.
+            </li>
+            <li>
+              Copy the <code>.dtb</code> of your console to the root of the
+              boot partition (the <code>RGOS</code> drive) and rename the copy
+              to <code>dtb.img</code>. No image ships one, and the console does
+              not boot without it. H700:
+              <code>device_trees/sun50i-h700-anbernic-rg34xx-sp.dtb</code>,
+              <code>...-rg35xx-h.dtb</code> or <code>...-rg35xx-sp.dtb</code>
+              (or the <code>-panel</code> variant if the screen stays black);
+              RG Rotate: <code>device_trees/ums512-rg-rotate.dtb</code>;
+              MiniLoong: <code>miniloong.dtb</code>.
             </li>
           </ol>
           <h2 id="3-first-boot">3. First boot</h2>
@@ -189,7 +200,7 @@
                 Power off switches the console off and leaves the card as it is.
                 Do not switch the console off while an install is running (<a
                   href="installer.html"
-                  >INSTALLER.md</a
+                  >First-boot installer</a
                 >). The points below describe a normal image.
               </p>
             </li>
@@ -226,13 +237,13 @@
             <code>roms/</code> on the ROMS partition, one folder per system. For
             example <code>roms/gba/</code>, <code>roms/snes/</code>,
             <code>roms/psx/</code>. The full table is in
-            <a href="systems.html">SYSTEMS.md</a>; the overall layout is in
-            <a href="sd-card-layout.html">SD-CARD-LAYOUT.md</a>.
+            <a href="systems.html">Supported systems</a>; the overall layout is in
+            <a href="sd-card-layout.html">SD card layout</a>.
           </p>
           <p>
             You can also copy files over the network once Wi-Fi is set up (<a
               href="networking.html"
-              >NETWORKING.md</a
+              >Wi-Fi, Bluetooth and SSH</a
             >).
           </p>
           <p>
@@ -243,20 +254,20 @@
           <ul>
             <li>
               <em>Settings &gt; Missing BIOS check</em> tells you which BIOS
-              files your systems still need (<a href="bios.html">BIOS.md</a>).
+              files your systems still need (<a href="bios.html">BIOS files</a>).
             </li>
             <li>
               <em>Settings &gt; Wi-Fi</em>, then
               <em>Settings &gt; Game artwork</em> for cover art (<a
                 href="artwork.html"
-                >ARTWORK.md</a
+                >Game artwork</a
               >).
             </li>
             <li>
               <em>Settings &gt; Theme</em> and
               <em>Settings &gt; Launcher</em> to change the look (<a
                 href="launchers-and-themes.html"
-                >LAUNCHERS-AND-THEMES.md</a
+                >Launchers, themes, splash and music</a
               >).
             </li>
             <li>
@@ -268,7 +279,7 @@
           <p>
             Take the card to a PC and look for the evidence files on the boot
             partition;
-            <a href="troubleshooting.html">TROUBLESHOOTING.md</a> explains each
+            <a href="troubleshooting.html">Troubleshooting</a> explains each
             one.
           </p>
         </article>

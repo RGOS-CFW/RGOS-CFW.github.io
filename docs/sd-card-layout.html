@@ -104,7 +104,7 @@
                   <td>
                     Kernel, <code>SYSTEM</code> (the Debian squashfs),
                     <code>rgos-initrd.cpio</code>, <code>bootlogo.bmp</code>,
-                    device tree, <code>extlinux/</code>, evidence and log files
+                    the device tree you copied (<code>dtb.img</code>), the stock <code>device_trees/</code>, <code>extlinux/</code>, evidence and log files
                   </td>
                 </tr>
                 <tr>
@@ -205,6 +205,24 @@
               </thead>
               <tbody>
                 <tr>
+                  <td><code>dtb.img</code></td>
+                  <td>
+                    The device tree of your console, copied from
+                    <code>device_trees/</code> (or <code>miniloong.dtb</code>) and
+                    renamed. Images ship without it and the console does not
+                    boot until it is there (<a href="building.html#chipsets">which file</a>)
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>rgos-device.txt</code></td>
+                  <td>
+                    One line with a console id (<code>rg34xxsp</code>,
+                    <code>rg35xxh</code>, <code>rg35xxsp</code>,
+                    <code>rg-rotate</code> or <code>miniloong</code>) to force
+                    that console when the device tree is not recognised
+                  </td>
+                </tr>
+                <tr>
                   <td><code>bootlogo.bmp</code></td>
                   <td>
                     The picture shown at power on, before the installer or RG OS
@@ -222,7 +240,7 @@
                     CPU/GPU governor while a native port runs (<code
                       >default</code
                     >
-                    keeps the stock one). See <a href="ports.html">PORTS.md</a>
+                    keeps the stock one). See <a href="ports.html">Native Linux ports</a>
                   </td>
                 </tr>
                 <tr>
@@ -230,7 +248,7 @@
                   <td>
                     Force the GameCube video driver: <code>glcore</code>,
                     <code>gl</code> or <code>vulkan</code>. See
-                    <a href="systems.html#nintendo-gamecube">GAMECUBE.md</a>
+                    <a href="systems.html#nintendo-gamecube">Nintendo GameCube</a>
                   </td>
                 </tr>
                 <tr>
@@ -255,14 +273,14 @@
                     Options for the first-boot installer
                     (<code>skip_install=1</code>, <code>keep_payload=1</code>,
                     <code>skip=</code>). See
-                    <a href="installer.html">INSTALLER.md</a>
+                    <a href="installer.html">First-boot installer</a>
                   </td>
                 </tr>
                 <tr>
                   <td><code>ssh-password.txt</code></td>
                   <td>
                     Custom root password for SSH. See
-                    <a href="networking.html">NETWORKING.md</a>
+                    <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
                   </td>
                 </tr>
                 <tr>
@@ -277,7 +295,7 @@
           </div>
           <p>
             Files RG OS writes there for diagnosis are listed in
-            <a href="logs.html">LOGS.md</a>.
+            <a href="logs.html">Logs and diagnostic files</a>.
           </p>
         </article>
         <div class="pn">

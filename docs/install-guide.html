@@ -99,7 +99,8 @@
 
           <h2 id="step-1-pick-the-image">1. Pick the right image</h2>
           <p>
-            Every device has a normal image and an installer image. Both end up
+            Images are built per chipset, so the three H700 consoles share one
+            image per RAM type. Every chipset has a normal image and an installer image. Both end up
             with the same RG OS; they differ in what happens on the first boot.
           </p>
           <div class="tw">
@@ -110,21 +111,21 @@
               <tbody>
                 <tr>
                   <td><a href="rg34xxsp.html">RG34XXSP</a></td>
-                  <td><code>rg34xxsp-rgos.img</code></td>
-                  <td><code>rg34xxsp-rgos-installer.img</code></td>
-                  <td>RAM type (DDR4 or DDR3) and panel revision</td>
+                  <td><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code></td>
+                  <td><code>h700-ddr4-rgos-installer.img</code> or <code>h700-ddr3-rgos-installer.img</code></td>
+                  <td>RAM type (DDR4 or DDR3); panel revision via the <code>dtb.img</code> you copy</td>
                 </tr>
                 <tr>
                   <td><a href="rg35xxh.html">RG35XX H</a></td>
-                  <td><code>rg35xxh-rgos.img</code></td>
-                  <td><code>rg35xxh-rgos-installer.img</code></td>
-                  <td>RAM type (DDR4 or DDR3) and panel revision</td>
+                  <td><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code></td>
+                  <td><code>h700-ddr4-rgos-installer.img</code> or <code>h700-ddr3-rgos-installer.img</code></td>
+                  <td>RAM type (DDR4 or DDR3); panel revision via the <code>dtb.img</code> you copy</td>
                 </tr>
                 <tr>
                   <td><a href="rg35xxsp.html">RG35XX SP</a></td>
-                  <td><code>rg35xxsp-rgos.img</code></td>
-                  <td><code>rg35xxsp-rgos-installer.img</code></td>
-                  <td>RAM type (DDR4 or DDR3) and panel revision</td>
+                  <td><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code></td>
+                  <td><code>h700-ddr4-rgos-installer.img</code> or <code>h700-ddr3-rgos-installer.img</code></td>
+                  <td>RAM type (DDR4 or DDR3); panel revision via the <code>dtb.img</code> you copy</td>
                 </tr>
                 <tr>
                   <td><a href="rg-rotate.html">RG Rotate</a></td>
@@ -165,12 +166,13 @@
           <h3 id="h700-consoles">RG34XXSP, RG35XX H and RG35XX SP</h3>
           <p>
             The U-Boot on the card is built for one RAM type, and the device
-            tree is chosen for one panel revision. The default image is
-            <strong>DDR4</strong> with the <strong>standard</strong> panel. If
-            your console is DDR3, or has the newer panel
-            (<code>-v2-panel</code> on the RG34XXSP, <code>-rev6-panel</code>
-            on the RG35XX H and SP), the image has to be built for it, or the
-            screen stays black. Your device page explains how:
+            tree you copy after flashing is chosen for one panel revision. Start
+            with the <strong>DDR4</strong> image and the <strong>standard</strong>
+            device tree. If your console is DDR3, use the <code>h700-ddr3</code>
+            image; if it has the newer panel (<code>-v2-panel</code> on the
+            RG34XXSP, <code>-rev6-panel</code> on the RG35XX H and SP), copy that
+            tree as <code>dtb.img</code>, or the screen stays black. Your device
+            page explains how:
             <a href="rg34xxsp.html">RG34XXSP</a>,
             <a href="rg35xxh.html">RG35XX H</a>,
             <a href="rg35xxsp.html">RG35XX SP</a>.
@@ -205,11 +207,14 @@
               </ul>
             </li>
             <li>Eject the card cleanly. An unclean eject is a common cause of a card that does not boot.</li>
+            <li>
+              <strong>Copy the device tree.</strong> No image ships a <code>dtb.img</code>. Put the card back in the PC, copy the <code>.dtb</code> of your console to the root of the boot partition (the small FAT drive labelled <code>RGOS</code>) and rename the copy to <code>dtb.img</code>. The console does not boot without it. H700 consoles: the file from <code>device_trees/</code> that matches your console (<code>sun50i-h700-anbernic-rg34xx-sp.dtb</code>, <code>...-rg35xx-h.dtb</code> or <code>...-rg35xx-sp.dtb</code>; <code>device_trees/README.txt</code> on the card lists them, with the <code>-panel</code> variants). RG Rotate: <code>device_trees/ums512-rg-rotate.dtb</code>. MiniLoong Pocket 1: <code>miniloong.dtb</code>. This also applies to installer images.
+            </li>
           </ol>
-          <pre><code>sudo dd if=rg35xxh-rgos.img of=/dev/sdX bs=4M conv=fsync status=progress
+          <pre><code>sudo dd if=h700-ddr4-rgos.img of=/dev/sdX bs=4M conv=fsync status=progress
 sync</code></pre>
           <p>
-            Replace <code>rg35xxh-rgos.img</code> with your image and
+            Replace <code>h700-ddr4-rgos.img</code> with your image and
             <code>/dev/sdX</code> with the card (for example
             <code>/dev/sdb</code>, never a partition such as
             <code>/dev/sdb1</code>).
@@ -273,10 +278,11 @@ sync</code></pre>
           <h2 id="updating-later">Updating later</h2>
           <p>
             You do not need to reflash to update. Put an
-            <code>rgos-update-&lt;device&gt;-&lt;id&gt;.tar</code> in the
+            <code>rgos-update-&lt;chipset&gt;-&lt;id&gt;.tar</code> in the
             <code>update/</code> folder on the ROMS partition and boot; your
             games, saves and settings are never touched. Changing the RAM type
-            or panel of an H700 console is the exception and needs a new image.
+            of an H700 console is the exception and needs a new image (a
+            different panel only needs another <code>dtb.img</code>).
             See <a href="updates.html">Offline updates</a>.
           </p>
 
@@ -290,10 +296,10 @@ sync</code></pre>
             <table>
               <thead><tr><th>Symptom</th><th>Most likely cause</th></tr></thead>
               <tbody>
-                <tr><td>H700 console: black screen, no <code>rgos-initramfs.txt</code></td><td>Wrong RAM type. Rebuild with the other one (<a href="rg35xxh.html#ram-type-and-panel-revision">details</a>).</td></tr>
-                <tr><td>H700 console: black or garbled screen, <code>rgos-initramfs.txt</code> exists</td><td>Wrong panel revision. Rebuild with the alternate device tree.</td></tr>
+                <tr><td>H700 console: black screen, no <code>rgos-initramfs.txt</code></td><td>No <code>dtb.img</code> on the boot partition, or the wrong RAM type: write the other chipset's image (<a href="rg35xxh.html#ram-type-and-panel-revision">details</a>).</td></tr>
+                <tr><td>H700 console: black or garbled screen, <code>rgos-initramfs.txt</code> exists</td><td>Wrong panel revision. Copy the alternate device tree (<code>-panel</code>) as <code>dtb.img</code>; no rebuild needed.</td></tr>
                 <tr><td>RG Rotate boots Android</td><td>The SPL was not flashed, or partition 3 is not the <code>uboot</code> partition, or U-Boot could not load the initrd (<a href="rg-rotate.html#troubleshooting">details</a>).</td></tr>
-                <tr><td>MiniLoong Pocket 1: black screen</td><td>The <code>FDT</code> line in <code>extlinux/extlinux.conf</code> does not name <code>miniloong.dtb</code> (<a href="miniloong-pocket-1.html#troubleshooting">details</a>).</td></tr>
+                <tr><td>MiniLoong Pocket 1: black screen</td><td>No <code>dtb.img</code> (copy <code>miniloong.dtb</code> to the boot partition root as <code>dtb.img</code>), or the <code>FDT</code> line in <code>extlinux/extlinux.conf</code> does not load <code>/dtb.img</code> (<a href="miniloong-pocket-1.html#troubleshooting">details</a>).</td></tr>
                 <tr><td>Any device: card does not boot at all</td><td>Card not ejected cleanly after flashing; flash it again.</td></tr>
               </tbody>
             </table>

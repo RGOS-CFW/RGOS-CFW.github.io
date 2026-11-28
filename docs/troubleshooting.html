@@ -114,11 +114,11 @@
           </nav>
           <p>
             Quick map: black screen or no boot is covered below; a game or port
-            that closes is in <a href="logs.html">LOGS.md</a>,
-            <a href="systems.html#nintendo-gamecube">GAMECUBE.md</a> and
-            <a href="ports.html">PORTS.md</a>; buttons and settings are in
-            <a href="settings.html">SETTINGS.md</a>; common questions are in
-            <a href="faq.html">FAQ.md</a>.
+            that closes is in <a href="logs.html">Logs and diagnostic files</a>,
+            <a href="systems.html#nintendo-gamecube">Nintendo GameCube</a> and
+            <a href="ports.html">Native Linux ports</a>; buttons and settings are in
+            <a href="settings.html">Settings reference</a>; common questions are in
+            <a href="faq.html">FAQ</a>.
           </p>
           <h2 id="the-card-does-not-boot">The card does not boot</h2>
           <p>
@@ -180,27 +180,34 @@
           </p>
           <ol>
             <li>
+              <strong>No <code>dtb.img</code>.</strong> No image ships one:
+              you copy the <code>.dtb</code> of your console from
+              <code>device_trees/</code> to the root of the boot partition and
+              rename it to <code>dtb.img</code>. Without it the console does
+              not boot (<a href="building.html#chipsets">which file</a>).
+            </li>
+            <li>
               <strong>Wrong RAM type.</strong> The stock ROCKNIX H700 images
               come in <code>DDR4</code> and <code>DDR3</code> flavours, and the
               U-Boot on the card is built for exactly one of them. The wrong one
               gives a black screen with no output, and other systems (which ship
-              their own bootloader) still boot fine on the same console.
-              <code>build.sh</code> defaults to DDR4; build the other one with
-              <code>H700_RAM=DDR3 sudo -E ./build.sh rg35xxh</code>, or choose
-              <code>h700_ram</code> = <code>DDR3</code> in the GitHub workflow.
-              The card's <code>rgos-image-info.txt</code> says which type the
-              image was built for.
+              their own bootloader) still boot fine on the same console. Write
+              the other image: <code>H700_DDR4</code> (the usual one) or
+              <code>H700_DDR3</code>, built with
+              <code>sudo ./build.sh H700_DDR3</code> or chosen as
+              <code>device</code> = <code>h700-ddr3</code> in the GitHub
+              workflow. The card's <code>rgos-image-info.txt</code> says which
+              type the image was built for.
             </li>
             <li>
               <strong>Wrong panel revision (device tree).</strong> The RG35XX H
               / SP (and RG34XXSP) exist with two screen revisions. A black or
               garbled screen that still lets the card boot far enough to write
-              <code>rgos-initramfs.txt</code> is this. Rebuild with
-              <code>RG35XXH_DTB=sun50i-h700-anbernic-rg35xx-h-rev6-panel</code>
-              (RG35XX SP: <code>RG35XXSP_DTB=...-rev6-panel</code>, RG34XXSP:
-              <code>RG34XXSP_DTB=...-v2-panel</code>), or choose
-              <code>h700_panel</code> = <code>alt</code> in the workflow. Fully
-              power off (10 s power hold) before trying a new card.
+              <code>rgos-initramfs.txt</code> is this. Copy the other tree as
+              <code>dtb.img</code>: <code>sun50i-h700-anbernic-rg35xx-h-rev6-panel.dtb</code>
+              (RG35XX SP: <code>...-rg35xx-sp-rev6-panel.dtb</code>, RG34XXSP:
+              <code>...-rg34xx-sp-v2-panel.dtb</code>). No rebuild is needed.
+              Fully power off (10 s power hold) before trying again.
             </li>
             <li>
               <strong>Card not ejected cleanly</strong> after flashing: re-flash
@@ -209,7 +216,7 @@
           </ol>
           <p>
             The two options are independent, so with an unknown console try the
-            four combinations (DDR4/DDR3 x standard/alt panel). The RAM type is
+            four combinations (DDR4/DDR3 image x standard/alt device tree). The RAM type is
             only a concern for fresh images: offline updates reuse the U-Boot
             already on the card.
           </p>
@@ -220,13 +227,17 @@
             The Pocket 1 has no RAM type or panel revision to choose. It picks
             its device tree with the <code>FDT</code> line of
             <code>extlinux/extlinux.conf</code> on the card's FAT partition,
-            which the build points at <code>miniloong.dtb</code>.
+            which the build points at <code>/dtb.img</code>. Like every RG OS
+            image it ships without one: you copy <code>miniloong.dtb</code> to
+            the root of the boot partition and rename it to
+            <code>dtb.img</code>.
           </p>
           <ol>
             <li>
-              Open <code>extlinux/extlinux.conf</code> and check that the
-              <code>FDT</code> line names <code>miniloong.dtb</code> (the
-              spelling matters), and that the file exists on the card.
+              Check that <code>dtb.img</code> exists at the root of the boot
+              partition and is a copy of <code>miniloong.dtb</code>, then open
+              <code>extlinux/extlinux.conf</code> and check that the
+              <code>FDT</code> line is <code>/dtb.img</code>.
             </li>
             <li>
               If <code>rgos-initramfs.txt</code> was written, boot got as far as
@@ -521,7 +532,7 @@
                 </td>
                 <td>
                   use the ROCKNIX device tree for your panel revision (see
-                  <a href="devices.html">DEVICES.md</a>); RG OS cannot add the
+                  <a href="devices.html">Supported devices</a>); RG OS cannot add the
                   node itself
                 </td>
               </tr>
@@ -572,7 +583,7 @@
           </p>
           <h2 id="still-stuck">Still stuck</h2>
           <p>
-            Collect the files listed in <a href="logs.html">LOGS.md</a> and ask
+            Collect the files listed in <a href="logs.html">Logs and diagnostic files</a> and ask
             on the Discord linked from the main README.
           </p>
           <h2
@@ -613,7 +624,7 @@
               bootloader from <code>bootlogo.bmp</code> on the FAT partition and
               is not controlled by RG OS: it must be an uncompressed 24-bit BMP
               at the panel's size (<a href="sd-card-layout.html"
-                >SD-CARD-LAYOUT.md</a
+                >SD card layout</a
               >).
             </li>
             <li>
