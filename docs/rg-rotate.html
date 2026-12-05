@@ -118,8 +118,7 @@
             <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>.
           </p>
           <h2 id="build">Build</h2>
-          <pre><code>sudo ./build.sh rg-rotate            # SD card image   -&gt; out/rg-rotate-rgos.img
-sudo ./build.sh rg-rotate installer  # first-boot installer image -&gt; out/rg-rotate-rgos-installer.img
+          <pre><code>sudo ./build.sh rg-rotate            # first-boot installer image (the default) -&gt; out/rg-rotate-rgos-installer.img
 sudo ./build.sh rg-rotate update     # offline update tar -&gt; out/rgos-update-rg-rotate-&lt;id&gt;.tar
 GC_REPO=none sudo -E ./build.sh rg-rotate   # skip the GameCube core (faster build)
 RGOS_INITRD=0 sudo -E ./build.sh rg-rotate   # use ROCKNIX's own init instead of the RG OS initramfs

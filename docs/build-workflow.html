@@ -87,8 +87,8 @@
           </nav>
           <p>
             The workflow at <code>.github/workflows/build-rgos.yml</code>
-            manually builds a flashable disk image (<code>.img</code>), a
-            <a href="installer.html">first-boot installer</a> image or an
+            manually builds a <a href="installer.html">first-boot installer</a>
+            image (a flashable <code>.img</code>, delivered gzipped) or an
             on-device update package (<code>.tar</code>). It builds per
             <strong>chipset</strong> (<code>build.sh</code>: a Debian arm64
             rootfs on the stock ROCKNIX image of that chipset): the H700 images
@@ -104,7 +104,7 @@
             </li>
             <li>
               Open
-              <strong>Actions → Build RGOS image or update → Run workflow</strong>.
+              <strong>Actions → Build RGOS installer or update → Run workflow</strong>.
             </li>
             <li>
               Choose the <code>device</code> (the chipset) and the
@@ -137,11 +137,10 @@
                 </tr>
                 <tr>
                   <td><code>artifact</code></td>
-                  <td><code>img</code></td>
+                  <td><code>installer</code></td>
                   <td>
-                    <code>img</code> (disk image), <code>installer</code>
-                    (first-boot installer image) or <code>update-tar</code>
-                    (offline update)
+                    <code>installer</code> (first-boot installer image) or
+                    <code>update-tar</code> (offline update)
                   </td>
                 </tr>
                 <tr>
@@ -208,32 +207,19 @@
           <h2 id="what-you-get">What you get</h2>
           <ul>
             <li>
-              <code>img</code>: artifact
-              <code>rgos-&lt;device&gt;-&lt;id&gt;-img</code> containing
-              <code>&lt;device&gt;-rgos.img.gz</code> (for example
-              <code>h700-ddr4-rgos.img.gz</code>). The run checks that
-              partition 1 carries the <code>RGOS</code> label (renamed from the
-              stock <code>ROCKNIX</code>), that <code>SYSTEM</code>,
-              <code>rgos-initrd.cpio</code> and
-              <code>extlinux/extlinux.conf</code> are present and that
-              <code>extlinux.conf</code> has <code>rdinit=/rgos-init</code>.
-              Then the chipset part: the RG Rotate is GPT with partition 3 named
-              <code>uboot</code>; the H700 and MiniLoong images are MBR; an
-              H700 image has <code>device_trees/*.dtb</code> and
-              <strong>no</strong> <code>dtb.img</code>. With
-              <code>portmaster</code> on it also checks that
-              <code>libopenal.so.1</code> and the PortMaster seed are in
-              <code>SYSTEM</code>.
-            </li>
-            <li>
               <code>installer</code>: artifact
               <code>rgos-&lt;device&gt;-&lt;id&gt;-installer</code> containing
-              <code>&lt;device&gt;-rgos-installer.img.gz</code>, the
+              <code>&lt;device&gt;-rgos-installer.img.gz</code> (for example
+              <code>h700-ddr4-rgos-installer.img.gz</code>), the
               <a href="installer.html">first-boot installer</a> image. The run
-              checks the payload (<code>rgos-payload/manifest.json</code> and the
-              SHA-256 of every archive), that the image is not already marked
-              as installed, and that <code>rgos-installer</code> and
-              <code>libopenal.so.1</code> are in its system.
+              mounts partition 1 of every image and checks that
+              <code>SYSTEM</code>, <code>rgos-initrd.cpio</code> and
+              <code>rgos-payload/manifest.json</code> are present, that the
+              SHA-256 of every payload archive matches the manifest, that the
+              image is not already marked as installed
+              (<code>rgos-installed.json</code>), and that
+              <code>rgos-installer</code> and <code>libopenal.so.1</code> are
+              in <code>SYSTEM</code>.
             </li>
             <li>
               <code>update-tar</code>: artifact
@@ -249,8 +235,8 @@
             </li>
           </ul>
           <p>
-            With <code>device=all</code> you get all four images (or
-            installers, or tars) in one artifact.
+            With <code>device=all</code> you get all four installer images (or
+            tars) in one artifact.
           </p>
           <h2 id="after-you-download">After you download</h2>
           <ol>
@@ -265,7 +251,7 @@
               (<a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>).
             </li>
             <li>
-              <strong>Copy your console's device tree.</strong> Every image
+              <strong>Copy your console's device tree.</strong> Every installer image
               ships without <code>dtb.img</code>. Copy the <code>.dtb</code> of
               your console from <code>device_trees/</code> (the MiniLoong's
               <code>miniloong.dtb</code> is on the boot partition) to the root
@@ -275,6 +261,12 @@
               and on the card in <code>device_trees/README.txt</code> (H700) or
               <code>dtb-README.txt</code>. Without <code>dtb.img</code> the
               console does not boot.
+            </li>
+            <li>
+              Put the card in the console and power it on. The first boot
+              partitions the card and installs PortMaster and the emulator
+              cores from the payload with a progress screen
+              (<a href="installer.html">First-boot installer</a>).
             </li>
           </ol>
           <p>
@@ -301,8 +293,8 @@
           <h2 id="important">Important</h2>
           <ul>
             <li>
-              An <code>.img</code> is a whole-disk image intended to be flashed
-              to an SD card; flashing overwrites the selected drive.
+              An installer <code>.img</code> is a whole-disk image intended to be
+              flashed to an SD card; flashing overwrites the selected drive.
             </li>
             <li>
               An update <code>.tar</code> is copied to the
@@ -322,12 +314,13 @@
           <h2 id="building-locally">Building locally</h2>
           <p>
             <code>sudo ./build.sh &lt;H700_DDR4|H700_DDR3|T618|RK3566|all&gt;
-            [image|installer|update]</code>
+            [installer|update]</code> (the mode defaults to
+            <code>installer</code>)
             from the repository root. <strong>A chipset is required</strong>:
             <code>./build.sh</code> on its own only prints the usage text and
             does nothing. Output goes to <code>out/</code>
-            (<code>h700-ddr4-rgos.img</code>, <code>rg-rotate-rgos.img</code>,
-            and so on); each chipset has its own work directory under
+            (<code>h700-ddr4-rgos-installer.img</code>,
+            <code>rg-rotate-rgos-installer.img</code>, and so on); each chipset has its own work directory under
             <code>work/&lt;chipset&gt;/</code>. The environment variables, the
             image-size options, <code>build-cores.sh</code>, and
             <code>cores.conf</code> are all in
