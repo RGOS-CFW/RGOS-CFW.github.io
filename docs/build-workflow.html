@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Build RGOS in GitHub Actions · RG OS Docs</title>
-    <meta name="description" content="Build images in GitHub Actions." />
+    <meta name="description" content="Build and publish RG OS images with GitHub Actions: the all-devices release workflow and the per-device build workflows." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -32,314 +32,73 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
-        <a href="build-workflow.html" class="on" aria-current="page"
-          >Build RGOS in GitHub Actions</a
-        >
+        <a href="build-workflow.html" class="on" aria-current="page">Build RGOS in GitHub Actions</a>
       </aside>
       <main>
         <article>
-          <h1 id="build-rgos-in-github-actions">
-            Build RGOS in GitHub Actions
-          </h1>
-          <nav class="otp" aria-label="On this page">
-            <b>On this page</b><a href="#run-it">Run it</a
-            ><a href="#inputs">Inputs</a
-            ><a href="#what-you-get">What you get</a
-            ><a href="#after-you-download">After you download</a
-            ><a href="#runner-requirements">Runner requirements</a
-            ><a href="#important">Important</a
-            ><a href="#building-locally">Building locally</a>
-          </nav>
-          <p>
-            The workflow at <code>.github/workflows/build-rgos.yml</code>
-            manually builds a <a href="installer.html">first-boot installer</a>
-            image (a flashable <code>.img</code>, delivered gzipped) or an
-            on-device update package (<code>.tar</code>). It builds per
-            <strong>chipset</strong> (<code>build.sh</code>: a Debian arm64
-            rootfs on the stock ROCKNIX image of that chipset): the H700 images
-            cover the <strong>RG34XXSP</strong>, <strong>RG35XX H</strong> and
-            <strong>RG35XX SP</strong>, plus the <strong>RG Rotate</strong>
-            and the <strong>MiniLoong Pocket 1</strong>.
+          <h1 id="build-rgos-in-github-actions">Build RGOS in GitHub Actions</h1>
+          <p class="lead">
+            The repository ships four workflows under
+            <code>.github/workflows/</code>. Run them from the
+            <strong>Actions</strong> tab with <strong>Run workflow</strong>.
           </p>
-          <h2 id="run-it">Run it</h2>
-          <ol>
-            <li>
-              Push or fork this repository on GitHub with the workflow file
-              included.
-            </li>
-            <li>
-              Open
-              <strong>Actions → Build RGOS installer or update → Run workflow</strong>.
-            </li>
-            <li>
-              Choose the <code>device</code> (the chipset) and the
-              <code>artifact</code>, adjust the other inputs below if you
-              need to, and start the run.
-            </li>
-            <li>
-              When the run succeeds, open its summary and download the
-              artifact under <strong>Artifacts</strong>.
-            </li>
-          </ol>
-          <h2 id="inputs">Inputs</h2>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr><th>Input</th><th>Default</th><th>Meaning</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>device</code></td>
-                  <td><code>h700-ddr4</code></td>
-                  <td>
-                    <code>h700-ddr4</code>, <code>h700-ddr3</code>,
-                    <code>rg-rotate</code>, <code>miniloong</code> or
-                    <code>all</code> (all four, one after the other). H700
-                    images cover the RG34XXSP, RG35XX H and RG35XX SP. Pick the
-                    RAM type of your console: the stock U-Boot is RAM-specific
-                    and the wrong one is a black screen
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>artifact</code></td>
-                  <td><code>installer</code></td>
-                  <td>
-                    <code>installer</code> (first-boot installer image) or
-                    <code>update-tar</code> (offline update)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>build_id</code></td>
-                  <td>UTC timestamp</td>
-                  <td>
-                    Optional build ID, 1 to 64 letters, digits, dots,
-                    underscores or hyphens. It is the <code>id</code> of an
-                    update tar and part of the artifact name
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>build_psx</code></td>
-                  <td>on</td>
-                  <td>Builds the PlayStation core from source (slow under emulation); off skips it (<code>PSX_REPO=none</code>)</td>
-                </tr>
-                <tr>
-                  <td><code>build_gc</code></td>
-                  <td>on</td>
-                  <td>
-                    Builds the GameCube core (Dolphin libretro) for the RG
-                    Rotate and H700 builds (very slow under emulation); off
-                    skips it (<code>GC_REPO=none</code>, see
-                    <a href="systems.html#nintendo-gamecube">Nintendo GameCube</a>)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>update_extlinux</code></td>
-                  <td>off</td>
-                  <td><code>update-tar</code> only: also include <code>extlinux.conf</code> in the update</td>
-                </tr>
-                <tr>
-                  <td><code>portmaster</code></td>
-                  <td>on</td>
-                  <td>
-                    Preinstalls PortMaster and the libraries its LOVE runtime
-                    needs, such as <code>libopenal1</code>; off builds without
-                    it (<a href="ports.html">Native Linux ports</a>)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>extra_pkgs</code></td>
-                  <td>empty</td>
-                  <td>Extra Debian packages (space separated) to install in the image, for a library a port reports as missing</td>
-                </tr>
-                <tr>
-                  <td><code>rocknix_url</code></td>
-                  <td>empty</td>
-                  <td>Overrides the stock base image URL; not allowed with <code>device=all</code>, because every chipset has its own base image</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="tw"><table><thead><tr><th>Workflow</th><th>Purpose</th></tr></thead><tbody><tr><td>Build RGOS - TrimUI Smart Pro</td><td>Build one device and keep the image as a workflow artifact</td></tr><tr><td>Build RGOS - TrimUI Smart Pro S</td><td>Same, for the Smart Pro S</td></tr><tr><td>Build RGOS - Anbernic RG35XX H</td><td>Same, for the RG35XX H</td></tr><tr><td>RGOS - Build All Devices and Publish Release</td><td>Build all three and publish a GitHub Release</td></tr></tbody></table></div>
+          <h2 id="release">Publishing a release</h2>
           <p>
-            There is no RAM or panel input any more. The RAM type is part of
-            <code>device</code>, and the panel revision is chosen on the card
-            afterwards by the <code>dtb.img</code> you copy (see below). Other
-            build options (core versions in <code>cores.conf</code>,
-            <code>COMPACT_IMAGE</code>, and so on) are not workflow inputs:
-            commit them to the repository you run the workflow on. The
-            pinned versions in <code>cores.conf</code> are what the run builds
-            (<a href="building.html#core-versions">Core versions</a>).
+            <strong>RGOS - Build All Devices and Publish Release</strong>
+            builds every device in parallel, then publishes one GitHub Release
+            with all images, a <code>SHA256SUMS</code> file and generated
+            release notes. If any build fails, no release is published.
           </p>
-          <h2 id="what-you-get">What you get</h2>
+          <div class="tw"><table><thead><tr><th>Input</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>release_tag</code></td><td>today (UTC)</td><td>Release tag, <code>YYYYMMDD</code> or <code>YYYYMMDD-suffix</code></td></tr><tr><td><code>boot_fs</code></td><td><code>raw</code></td><td><code>raw</code> or <code>fat</code>, used for all devices</td></tr><tr><td><code>boot_mmc</code></td><td><code>0</code></td><td>U-Boot MMC device (with <code>fat</code>)</td></tr><tr><td><code>knulli_tag</code></td><td><code>20260511</code></td><td>Knulli release for the vendor boot files</td></tr><tr><td><code>knulli_codename</code></td><td><code>scarab</code></td><td>Knulli codename</td></tr><tr><td><code>buildroot_version</code></td><td><code>2025.02</code></td><td>Buildroot release</td></tr><tr><td><code>kmods</code></td><td><code>yes</code></td><td>Try to include Knulli kernel modules where supported</td></tr></tbody></table></div>
+          <h2 id="assets">Release assets</h2>
           <ul>
-            <li>
-              <code>installer</code>: artifact
-              <code>rgos-&lt;device&gt;-&lt;id&gt;-installer</code> containing
-              <code>&lt;device&gt;-rgos-installer.img.gz</code> (for example
-              <code>h700-ddr4-rgos-installer.img.gz</code>), the
-              <a href="installer.html">first-boot installer</a> image. The run
-              mounts partition 1 of every image and checks that
-              <code>SYSTEM</code>, <code>rgos-initrd.cpio</code> and
-              <code>rgos-payload/manifest.json</code> are present, that the
-              SHA-256 of every payload archive matches the manifest, that the
-              image is not already marked as installed
-              (<code>rgos-installed.json</code>), and that
-              <code>rgos-installer</code> and <code>libopenal.so.1</code> are
-              in <code>SYSTEM</code>.
-            </li>
-            <li>
-              <code>update-tar</code>: artifact
-              <code>rgos-&lt;device&gt;-&lt;id&gt;-update-tar</code> containing
-              <code>rgos-update-&lt;device&gt;-&lt;id&gt;.tar</code>. The manifest
-              <code>device</code> is the chipset you chose
-              (<code>h700-ddr3</code>, <code>h700-ddr4</code>,
-              <code>rg-rotate</code> or <code>miniloong</code>) and must match
-              the console it is installed on; the build id and every file's
-              SHA-256 are verified. Tick <em>update_extlinux</em> to include
-              <code>extlinux.conf</code>. See
-              <a href="updates.html">Offline updates</a>.
-            </li>
+            <li><code>RGOS-anbernic-rg35xx-h-&lt;tag&gt;.img.gz</code></li>
+            <li><code>RGOS-trimui-smart-pro-&lt;tag&gt;.img.gz</code></li>
+            <li><code>RGOS-trimui-smart-pro-s-&lt;tag&gt;.img.gz</code></li>
+            <li><code>SHA256SUMS</code></li>
           </ul>
           <p>
-            With <code>device=all</code> you get all four installer images (or
-            tars) in one artifact.
+            The release notes include a download table, install steps, the
+            build information (source commit, boot layout, Knulli tag,
+            Buildroot version) and the checksum link. The release is marked
+            latest and an existing release with the same tag has its files
+            replaced.
           </p>
-          <h2 id="after-you-download">After you download</h2>
-          <ol>
-            <li>
-              Unzip the artifact and <code>gunzip</code> the
-              <code>.img.gz</code>.
-            </li>
-            <li>
-              Flash the <code>.img</code> to the whole card
-              (<a href="install-guide.html">Install guide</a>). For the RG
-              Rotate flash the SPL first
-              (<a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>).
-            </li>
-            <li>
-              <strong>Copy your console's device tree.</strong> Every installer image
-              ships without <code>dtb.img</code>. Copy the <code>.dtb</code> of
-              your console from <code>device_trees/</code> (the MiniLoong's
-              <code>miniloong.dtb</code> is on the boot partition) to the root
-              of the <code>RGOS</code> drive and rename the copy to
-              <code>dtb.img</code>. The names are in
-              <a href="building.html#chipsets">Chipsets and device trees</a>
-              and on the card in <code>device_trees/README.txt</code> (H700) or
-              <code>dtb-README.txt</code>. Without <code>dtb.img</code> the
-              console does not boot.
-            </li>
-            <li>
-              Put the card in the console and power it on. The first boot
-              partitions the card and installs PortMaster and the emulator
-              cores from the payload with a progress screen
-              (<a href="installer.html">First-boot installer</a>).
-            </li>
-          </ol>
+          <h2 id="kmods">Kernel modules</h2>
           <p>
-            An update <code>.tar</code> is different: it is copied to the
-            <code>update/</code> folder of the ROMS partition and keeps the
-            <code>dtb.img</code> that is already on the card.
+            With <code>kmods</code> set to <code>yes</code>, the RG35XX H and
+            Smart Pro S jobs download the Knulli image and try to extract its
+            kernel modules for the ramdisk. This step is allowed to fail; the
+            image is still built. The Smart Pro does not use it.
           </p>
-          <h2 id="runner-requirements">Runner requirements</h2>
-          <p>
-            The build is large and can take hours (the job times out after six
-            hours). The workflow frees disk space on the hosted runner, then
-            installs debootstrap, qemu-user-static, squashfs-tools and the
-            partitioning tools. GitHub-hosted runners have limited disk space:
-            the Debian rootfs plus the downloaded ROCKNIX image can exceed it.
-            If a run fails with <code>No space left on device</code> or is
-            killed for memory pressure, use a Linux self-hosted runner with
-            substantial free disk space (suggested: 50+ GB free disk and 16+ GB
-            RAM), or adapt the workflow to provision more storage.
-            <code>device=all</code> builds the chipsets one after the other and
-            needs roughly twice the disk space. Switching off
-            <code>build_psx</code> and <code>build_gc</code> shortens a run a
-            lot.
-          </p>
-          <h2 id="important">Important</h2>
-          <ul>
-            <li>
-              An installer <code>.img</code> is a whole-disk image intended to be
-              flashed to an SD card; flashing overwrites the selected drive.
-            </li>
-            <li>
-              An update <code>.tar</code> is copied to the
-              <code>update/</code> directory on the ROMS partition. It is not a
-              disk image.
-            </li>
-            <li>
-              The workflow runs only when manually started; it does not build on
-              every push. Runs of the same branch queue up instead of cancelling
-              each other.
-            </li>
-            <li>
-              Artifacts are kept for 14 days and are not compressed a second
-              time (the images are already gzipped).
-            </li>
-          </ul>
-          <h2 id="building-locally">Building locally</h2>
-          <p>
-            <code>sudo ./build.sh &lt;H700_DDR4|H700_DDR3|T618|RK3566|all&gt;
-            [installer|update]</code> (the mode defaults to
-            <code>installer</code>)
-            from the repository root. <strong>A chipset is required</strong>:
-            <code>./build.sh</code> on its own only prints the usage text and
-            does nothing. Output goes to <code>out/</code>
-            (<code>h700-ddr4-rgos-installer.img</code>,
-            <code>rg-rotate-rgos-installer.img</code>, and so on); each chipset has its own work directory under
-            <code>work/&lt;chipset&gt;/</code>. The environment variables, the
-            image-size options, <code>build-cores.sh</code>, and
-            <code>cores.conf</code> are all in
-            <a href="building.html">Build options</a>.
-          </p>
-          <p>
-            See also: <a href="updates.html">Offline updates</a> for installing
-            an update tar, and the console pages
-            (<a href="rg34xxsp.html">RG34XXSP</a>,
-            <a href="rg35xxh.html">RG35XX H</a>,
-            <a href="rg35xxsp.html">RG35XX SP</a>,
-            <a href="rg-rotate.html">RG Rotate</a>,
-            <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>) for the
-            per-console details.
-          </p>
+          <p>See also <a href="building.html">Build options</a> for building locally.</p>
         </article>
         <div class="pn">
-          <a href="building.html"><small>Previous</small>Build options</a
-          ><span></span>
+          <a href="building.html"><small>Previous</small>Build options</a>
         </div>
       </main>
     </div>
@@ -347,17 +106,15 @@
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

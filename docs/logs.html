@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Logs and diagnostic files · RG OS Docs</title>
-    <meta name="description" content="Where logs live and how to read them." />
+    <meta name="description" content="Where RG OS writes launcher and RetroArch logs, how rotation works, and the Smart Pro S boot log." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -32,167 +32,65 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
-        <a href="logs.html" class="on" aria-current="page"
-          >Logs and diagnostic files</a
-        >
+        <a href="logs.html" class="on" aria-current="page">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
       </aside>
       <main>
         <article>
-          <h1 id="logs-and-diagnostic-files">Logs and diagnostic files</h1>
-          <nav class="otp" aria-label="On this page">
-            <b>On this page</b
-            ><a href="#on-the-boot-partition-readable-on-a-pc"
-              >On the boot partition (readable on a PC)</a
-            ><a href="#on-the-device-varlog">On the device (/var/log/)</a
-            ><a href="#reporting-a-problem">Reporting a problem</a>
-          </nav>
-          <h2 id="on-the-boot-partition-readable-on-a-pc">
-            On the boot partition (readable on a PC)
-          </h2>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>File</th>
-                  <th>Written</th>
-                  <th>Holds</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>rgos-initramfs.txt</code></td>
-                  <td>by the initramfs at boot</td>
-                  <td>
-                    Kernel command line, partition found,
-                    <code>/proc/partitions</code>, last step reached
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>rgos-bootinfo.txt</code></td>
-                  <td>6 s after switch_root</td>
-                  <td>Early boot state</td>
-                </tr>
-                <tr>
-                  <td><code>rgos-logs.txt</code></td>
-                  <td>at 8, 28 and 58 s after boot</td>
-                  <td>Combined copy of the main logs below</td>
-                </tr>
-                <tr>
-                  <td><code>logs/rgos-retroarch.txt</code></td>
-                  <td>after every RetroArch game</td>
-                  <td>
-                    Command, missing libraries, attempt logs, exit code or
-                    signal, kernel hints
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>logs/rgos-native.txt</code></td>
-                  <td>after every native port / PortMaster run</td>
-                  <td>
-                    Command, exit code, run time, missing tools, last 150 lines
-                    of <code>rgos-native.log</code>; this also covers standalone
-                    Flycast because RG OS launches it as a native executable
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>rgos-image-info.txt</code></td>
-                  <td>at build</td>
-                  <td>Which build and RAM type the image was made for</td>
-                </tr>
-                <tr>
-                  <td><code>rgos-update.id</code></td>
-                  <td>after an update</td>
-                  <td>Installed build id</td>
-                </tr>
-                <tr>
-                  <td>
-                    <code>rgos-mbr-backup.bin</code> /
-                    <code>rgos-gpt-backup.bin</code>
-                  </td>
-                  <td>first boot</td>
-                  <td>Partition table before ROMS was created</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            The two per-game reports (<code>rgos-retroarch.txt</code>,
-            <code>rgos-native.txt</code>) are written to a <code>logs/</code>
-            folder on the boot partition, or to its root if that folder cannot
-            be created. The other files stay in the root.
+          <h1 id="logs">Logs and diagnostic files</h1>
+          <p class="lead">
+            Once the SHARE partition is mounted (the first time you open
+            Games), the launcher writes two plain-text logs to
+            <code>logs/</code> on SHARE, readable on a PC.
           </p>
+          <div class="tw"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>logs/rgos.log</code></td><td>Launcher events: every game start (system, ROM, core), why a start failed, and how each game ended (exit code, signal, or &ldquo;killed by the launcher&rdquo;) with how long it ran</td></tr><tr><td><code>logs/retroarch.log</code></td><td>Everything RetroArch and the core print (RetroArch runs with <code>--verbose</code>), one <code>===== retroarch start ... =====</code> section per start with a matching end line</td></tr></tbody></table></div>
+          <h2 id="rotation">Rotation</h2>
+          <p>Each log is rotated to <code>*.old</code> at 1 MiB. After a failed start or crash the launcher syncs, so the logs reach the card.</p>
+          <h2 id="ram">Before SHARE is mounted</h2>
+          <p>The same events go to RAM only: <code>/tmp/launcher.log</code> and <code>/tmp/retroarch.log</code>.</p>
+          <h2 id="s-log">Smart Pro S boot log</h2>
           <p>
-            <strong>A file you can create:</strong>
-            <code>rgos-governor.txt</code> on the boot partition holds one
-            word, the CPU governor to use while games run (for example
-            <code>performance</code> or <code>schedutil</code>).
-            <code>default</code> leaves the governor alone. Without the file,
-            RG OS uses <code>performance</code> for the demanding systems and
-            leaves the rest alone.
+            The Smart Pro S records a bring-up log in a reserved area of the
+            card: kernel command line, framebuffer and DRM nodes, loaded
+            modules, process list, kernel log, first-boot SHARE output and
+            launcher progress. Read it on a PC with:
           </p>
-          <h2 id="on-the-device-varlog">
-            On the device (<code>/var/log/</code>)
-          </h2>
+<pre><code>python3 tools/read_log.py /dev/sdX            # Linux
+python3 tools/read_log.py \\.\PhysicalDrive2   # Windows, elevated terminal</code></pre>
+          <h2 id="uart">Debug UART</h2>
           <p>
-            <code>rgos-menu.log</code>, <code>rgos-input.log</code>,
-            <code>rgos-launch.log</code>, <code>rgos-native.log</code>,
-            <code>rgos-retroarch.log</code>, <code>rgos-roms.log</code>, <code>rgos-sdcard.log</code>,
-            <code>rgos-installer.log</code>, <code>rgos-artwork.log</code>,
-            <code>rgos-wifi.log</code>, <code>rgos-bt.log</code>, <code>rgos-gamemenu.log</code>,
-            <code>rgos-update.log</code>, <code>rgos-state.log</code> (boot-time state: where ROMS and the settings folder were mounted,
-            PortMaster seeding, audio device), <code>rgos-ssh.log</code>, <code>rgos-volume.log</code>,
-            <code>rgos-overlay.log</code>, <code>rgos-audio.log</code>, <code>rgos-audio-prep.log</code> and
-            <code>rgos-audio-load.log</code>. Many of these are bundled into
-            <code>rgos-logs.txt</code>.
-          </p>
-          <h2 id="reporting-a-problem">Reporting a problem</h2>
-          <p>
-            Attach <code>rgos-logs.txt</code> (and
-            <code>rgos-retroarch.txt</code> or <code>rgos-native.txt</code> if a
-            game or port is involved), say which device and which image you
-            built (RAM type and panel for the H700 consoles), and describe what
-            you did. Join the Discord for help.
+            Boot messages and launcher status are printed on the debug UART
+            (115200 8N1). On the Smart Pro the launcher also logs its serial
+            status about once a second. The on-screen diagnostics block is
+            disabled in release builds (it is compiled in with
+            <code>-DRGOS_DIAG</code>).
           </p>
         </article>
         <div class="pn">
-          <a href="troubleshooting.html"
-            ><small>Previous</small>Troubleshooting</a
-          ><a class="r" href="faq.html"><small>Next</small>FAQ</a>
+          <a href="troubleshooting.html"><small>Previous</small>Troubleshooting</a>
+          <a class="r" href="faq.html"><small>Next</small>FAQ</a>
         </div>
       </main>
     </div>
@@ -200,17 +98,15 @@
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

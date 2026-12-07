@@ -7,10 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>SD card layout · RG OS Docs</title>
-    <meta
-      name="description"
-      content="Where ROMs, saves, BIOS files, music and config live on the card."
-    />
+    <meta name="description" content="How RG OS partitions the card and where ROMs, saves, BIOS files, config and logs live on the SHARE partition." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -35,39 +32,27 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html" class="on" aria-current="page">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
@@ -75,234 +60,42 @@
       <main>
         <article>
           <h1 id="sd-card-layout">SD card layout</h1>
-          <nav class="otp" aria-label="On this page">
-            <b>On this page</b><a href="#partitions">Partitions</a
-            ><a href="#the-roms-partition">The ROMS partition</a
-            ><a href="#a-second-sd-card">A second SD card</a
-            ><a href="#files-you-can-drop-on-the-boot-partition"
-              >Files you can drop on the boot partition</a
-            >
-          </nav>
+          <p class="lead">
+            RG OS keeps the vendor boot chain from Knulli and adds one exFAT
+            partition called <strong>SHARE</strong> for everything you touch.
+            The rest of the card is invisible plumbing.
+          </p>
           <h2 id="partitions">Partitions</h2>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>Partition</th>
-                  <th>Label</th>
-                  <th>Filesystem</th>
-                  <th>Mounted at</th>
-                  <th>Contents</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td><code>RGOS</code></td>
-                  <td>FAT</td>
-                  <td><code>/boot</code></td>
-                  <td>
-                    Kernel, <code>SYSTEM</code> (the Debian squashfs),
-                    <code>rgos-initrd.cpio</code>, <code>bootlogo.bmp</code>,
-                    the device tree you copied (<code>dtb.img</code>), the stock <code>device_trees/</code>, <code>extlinux/</code>, evidence and log files
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>stock</td>
-                  <td>from the stock image</td>
-                  <td>not used for your files</td>
-                  <td>Part of the stock ROCKNIX layout; leave it alone</td>
-                </tr>
-                <tr>
-                  <td>3 (H700) or 4 (Rotate)</td>
-                  <td><code>ROMS</code></td>
-                  <td>exFAT</td>
-                  <td><code>/media/roms</code></td>
-                  <td>Your games and data</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="tw"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td><code>boot0 + boot_package</code></td><td>U-Boot and device tree, copied unchanged from Knulli</td></tr><tr><td><code>boot</code></td><td>Android boot image: vendor kernel and device tree with the RG OS ramdisk (<code>/init</code> and the launcher)</td></tr><tr><td><code>env</code></td><td>Knulli's U-Boot environment (or patched to <code>fatload</code> with <code>BOOT_FS=fat</code>)</td></tr><tr><td><code>boot-resource</code></td><td>Smart Pro and RG35XX H: holds the raw RetroArch and cores payload (shrunk to 64 MiB on the Smart Pro at first boot)</td></tr><tr><td><code>userdata</code></td><td>Smart Pro: shrunk to 64 MiB on first boot. Smart Pro S: holds the payload</td></tr><tr><td><code>SHARE</code></td><td>exFAT, takes all remaining space. Created on first boot</td></tr></tbody></table></div>
           <p>
-            Older cards may still carry the stock <code>ROCKNIX</code> label on
-            partition 1.
+            The first-boot job only runs on an SD card (never eMMC) whose
+            partition table matches the expected Knulli layout. Anything else
+            is left alone. It is crash safe: if power is lost, the next boot
+            starts over.
           </p>
-          <h2 id="the-roms-partition">The ROMS partition</h2>
-          <pre><code>ROMS/
-  roms/&lt;system&gt;/        game files, one folder per system (see SYSTEMS.md)
-  roms/ports/           native ports and PortMaster
-  bios/                 emulator BIOS files (see BIOS.md)
-  cores/                RetroArch cores downloaded by Tools &gt; Core Installer (see CORE-INSTALLER.md)
-  cores/standalone/     your own standalone emulator executables (a GLES `flycast` for Dreamcast, see SYSTEMS.md)
-  saves/&lt;system&gt;/       in-game saves
-  states/&lt;system&gt;/      save states
-  screenshots/          RetroArch screenshots
-  artwork/&lt;system&gt;/     cover art (see ARTWORK.md)
-  music/                your songs: launcher music and Tools &gt; Music (searched recursively, see MUSIC-PLAYER.md)
-  update/               offline update .tar files (see UPDATES.md)
-  config/retroarch.cfg  your own RetroArch overrides, appended last
-  config/flycast/       settings of the standalone Flycast (Dreamcast), see SYSTEMS.md
-  config/flycast-standalone.cfg  your own standalone Flycast overrides (key = value), applied every launch
-  config/mesa-cache/    persistent GPU shader cache (GameCube, Dreamcast, N64, Saturn), safe to delete
-  rgos-data/            RG OS data, e.g. steamgriddb-key.txt
-  favorites.txt         your favourites list
-</code></pre>
+          <h2 id="share">The SHARE partition</h2>
           <p>
-            Folders such as <code>saves/</code>, <code>states/</code>,
-            <code>bios/</code> and <code>screenshots/</code> are created when a
-            game is first launched. You do not need to create them.
+            SHARE is mounted at <code>/share</code> on the handheld and shows
+            up as an exFAT drive on a PC.
           </p>
-          <h2 id="a-second-sd-card">A second SD card</h2>
+          <div class="tw"><table><thead><tr><th>Path on SHARE</th><th>Contents</th></tr></thead><tbody><tr><td><code>roms/&lt;system&gt;/</code></td><td>Your games, one folder per system</td></tr><tr><td><code>bios/</code></td><td>BIOS files, also RetroArch's system directory</td></tr><tr><td><code>saves/</code></td><td>Battery saves and memory cards</td></tr><tr><td><code>states/</code></td><td>Save states</td></tr><tr><td><code>screenshots/</code></td><td>RetroArch screenshots</td></tr><tr><td><code>config/rgos.cfg</code></td><td>Launcher settings: timezone, 12-hour clock, brightness, stick flips</td></tr><tr><td><code>config/favorites.txt</code></td><td>Your favorites, one <code>&lt;rom folder&gt;/&lt;file&gt;</code> per line</td></tr><tr><td><code>config/history.txt</code></td><td>The last 30 distinct games you started</td></tr><tr><td><code>logs/</code></td><td><code>rgos.log</code> and <code>retroarch.log</code>, rotated to <code>*.old</code> at 1 MiB</td></tr></tbody></table></div>
+          <h2 id="reflash">Re-flashing keeps SHARE</h2>
           <p>
-            On devices with a second card slot, RG OS mounts a card in the
-            second slot by itself, on boot and when you insert or swap it
-            (a background watcher checks every couple of seconds), and unmounts
-            it when it is removed. The card must be formatted exFAT, FAT32
-            (vfat), ext4 or NTFS and be at least 8&nbsp;MB. A partition labelled
-            <code>ROMS</code> is preferred, otherwise the largest usable one is
-            used; partitions labelled <code>RGBOOT</code>, <code>RGOS</code> or
-            <code>ROCKNIX</code> are skipped.
+            If a valid exFAT volume of the right size is already on the card
+            when RG OS boots after a re-flash, it is adopted instead of
+            formatted, so your files normally survive. Still back up anything
+            you care about before writing an image.
           </p>
-          <ul>
-            <li>
-              It is mounted at <code>/media/roms2</code>. Games on it appear in
-              the launcher next to the ones on the main card.
-            </li>
-            <li>
-              RG OS creates a <code>roms/&lt;system&gt;</code> folder for every
-              system on it (including GameCube), also on a card that already
-              has a half-filled <code>roms/</code> folder.
-            </li>
-            <li>
-              If it cannot be mounted read-write it is mounted read-only; the
-              folders are then not created and Settings &gt; Information shows
-              <em>(read-only)</em>.
-            </li>
-            <li>
-              It shows up in the File Manager and in Settings &gt; Information
-              as <em>SD card 2</em> with its free and total space.
-            </li>
-          </ul>
+          <h2 id="not-mounted">SHARE not mounted</h2>
           <p>
-            The behaviour comes from <code>/etc/rgos/sdcard.json</code>
-            (<code>enabled</code>, <code>mountpoint</code>, <code>fs</code>,
-            <code>min_mb</code>, <code>create_folders</code>,
-            <code>readonly</code>); the shipped file enables it. Details are
-            logged to <code>/var/log/rgos-sdcard.log</code>.
-          </p>
-          <h2 id="files-you-can-drop-on-the-boot-partition">
-            Files you can drop on the boot partition
-          </h2>
-          <p>Put the card in a PC; the boot partition is the small FAT one.</p>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>File</th>
-                  <th>Effect</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>dtb.img</code></td>
-                  <td>
-                    The device tree of your console, copied from
-                    <code>device_trees/</code> (or <code>miniloong.dtb</code>) and
-                    renamed. Images ship without it and the console does not
-                    boot until it is there (<a href="building.html#chipsets">which file</a>)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>rgos-device.txt</code></td>
-                  <td>
-                    One line with a console id (<code>rg34xxsp</code>,
-                    <code>rg35xxh</code>, <code>rg35xxsp</code>,
-                    <code>rg-rotate</code> or <code>miniloong</code>) to force
-                    that console when the device tree is not recognised
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>bootlogo.bmp</code></td>
-                  <td>
-                    The picture shown at power on, before the installer or RG OS
-                    starts. Uncompressed 24-bit BMP at the panel's native size
-                    (720x480 RG34XXSP, 640x480 RG35XX H / SP, 720x720 RG
-                    Rotate). Builds put the matching file from
-                    <code>bootlogo/</code> there;
-                    <code>python3 tools/render-bootlogo.py</code> re-renders
-                    them from <code>bootlogo/rgos-logo.png</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>rgos-governor.txt</code></td>
-                  <td>
-                    CPU/GPU governor while a native port runs (<code
-                      >default</code
-                    >
-                    keeps the stock one). See <a href="ports.html">Native Linux ports</a>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>retroarch-gc-video.txt</code></td>
-                  <td>
-                    Force the GameCube video driver: <code>glcore</code>,
-                    <code>gl</code> or <code>vulkan</code>. See
-                    <a href="systems.html#nintendo-gamecube">Nintendo GameCube</a>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>retroarch-dc-video.txt</code></td>
-                  <td>
-                    Force the Dreamcast (Flycast) video driver. Default is
-                    <code>gl</code>, which is the OpenGL ES driver in this
-                    RetroArch (there is no <code>glcore</code>)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>retroarch-n64-video.txt</code></td>
-                  <td>
-                    Force the Nintendo 64 (Mupen64Plus-Next) video driver.
-                    Default is <code>gl</code>, the OpenGL ES driver in this
-                    RetroArch
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>rgos-install.txt</code></td>
-                  <td>
-                    Options for the first-boot installer
-                    (<code>skip_install=1</code>, <code>keep_payload=1</code>,
-                    <code>skip=</code>). See
-                    <a href="installer.html">First-boot installer</a>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>ssh-password.txt</code></td>
-                  <td>
-                    Custom root password for SSH. See
-                    <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <code>authorized_keys</code> or
-                    <code>authorized_keys.txt</code>
-                  </td>
-                  <td>SSH public keys for key login</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Files RG OS writes there for diagnosis are listed in
-            <a href="logs.html">Logs and diagnostic files</a>.
+            Until SHARE is mounted, the launcher keeps its logs in RAM and
+            settings are only kept until the next reboot. See
+            <a href="troubleshooting.html">Troubleshooting</a>.
           </p>
         </article>
         <div class="pn">
-          <a href="miniloong-pocket-1.html"><small>Previous</small>MiniLoong Pocket 1</a
-          ><a class="r" href="controls.html"
-            ><small>Next</small>Controls and hotkeys</a
-          >
+          <a href="devices.html"><small>Previous</small>Supported devices</a>
+          <a class="r" href="rg35xxh.html"><small>Next</small>Anbernic RG35XX H</a>
         </div>
       </main>
     </div>
@@ -310,17 +103,15 @@
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

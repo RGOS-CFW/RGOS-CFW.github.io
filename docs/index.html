@@ -7,10 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Documentation · RG OS Docs</title>
-    <meta
-      name="description"
-      content="RG OS documentation: install, controls, HDMI output, systems, BIOS, networking, building and troubleshooting."
-    />
+    <meta name="description" content="RG OS documentation: install, controls, supported systems, BIOS, settings, building and troubleshooting." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -35,50 +32,39 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
       </aside>
       <main>
         <article>
-          <h1>RG OS documentation</h1>
+          <h1 id="rg-os-documentation">RG OS documentation</h1>
           <p class="lead">
-            RG OS is a Debian-based emulation distribution for Anbernic
-            handhelds and the MiniLoong Pocket 1 (RG34XXSP, RG35XX H, RG35XX SP,
-            RG Rotate and Pocket 1), built on the ROCKNIX kernel and device trees.
+            RG OS is an open source Linux emulation distribution for retro
+            handhelds, built on Buildroot using the Knulli Linux kernel and
+            Device Trees. It runs on the Anbernic RG35XX H, TrimUI Smart Pro
+            and TrimUI Smart Pro S.
           </p>
           <div class="quick">
             <a class="btn p" href="getting-started.html">Getting started</a
@@ -86,178 +72,34 @@
             ><a class="btn" href="troubleshooting.html">Troubleshooting</a>
           </div>
           <h2>Start here</h2>
-          <div class="grid">
-            <a class="card" href="getting-started.html"
-              ><h3>Getting started</h3>
-              <p>Flash a card, boot for the first time and add games.</p></a
-            ><a class="card" href="install-guide.html"
-              ><h3>Install guide</h3>
-              <p>
-                Step-by-step: pick the image, flash the card, first boot, add
-                games.
-              </p></a
-            ><a class="card" href="add-games.html"
-              ><h3>Add games</h3>
-              <p>Folders, file types and ways to copy your ROMs to the card.</p></a
-            ><a class="card" href="installer.html"
-              ><h3>First-boot installer</h3>
-              <p>
-                The first-boot installer image: partitioning, ROMS formats,
-                controls.
-              </p></a
-            ><a class="card" href="devices.html"
-              ><h3>Supported devices</h3>
-              <p>
-                What differs between the RG34XXSP, RG35XX H, RG35XX SP, RG Rotate
-                and MiniLoong Pocket 1.
-              </p></a
-            ><a class="card" href="sd-card-layout.html"
-              ><h3>SD card layout</h3>
-              <p>
-                Where ROMs, saves, BIOS files, music and config live on the
-                card.
-              </p></a
-            >
-          </div>
+          <div class="grid"><a class="card" href="getting-started.html"><h3>Getting started</h3><p>Flash a card, boot for the first time and add games.</p></a><a class="card" href="install-guide.html"><h3>Install guide</h3><p>Download, verify, flash, first boot and your first game.</p></a><a class="card" href="add-games.html"><h3>Add games</h3><p>Folders, file types and how to copy ROMs to the SHARE partition.</p></a><a class="card" href="devices.html"><h3>Supported devices</h3><p>The three supported handhelds and their validation status.</p></a><a class="card" href="sd-card-layout.html"><h3>SD card layout</h3><p>Partitions, and where ROMs, saves, BIOS, config and logs live.</p></a></div>
           <h2>Devices</h2>
-          <div class="grid">
-            <a class="card" href="rg34xxsp.html"
-              ><h3>RG34XXSP</h3>
-              <p>Allwinner H700, 720x480. RAM type, panel revision, HDMI.</p></a
-            ><a class="card" href="rg35xxh.html"
-              ><h3>RG35XX H</h3>
-              <p>Allwinner H700, 640x480. RAM type, panel revision, HDMI.</p></a
-            ><a class="card" href="rg35xxsp.html"
-              ><h3>RG35XX SP</h3>
-              <p>
-                Allwinner H700, 640x480, no analog sticks. Its own input
-                profile.
-              </p></a
-            ><a class="card" href="rg-rotate.html"
-              ><h3>RG Rotate</h3>
-              <p>Unisoc T618, 720x720. SPL, Android fallback, GameCube.</p></a
-            ><a class="card" href="miniloong-pocket-1.html"
-              ><h3>MiniLoong Pocket 1</h3>
-              <p>Rockchip RK3566, 960x720, one analog stick.</p></a
-            >
-          </div>
+          <div class="grid"><a class="card" href="rg35xxh.html"><h3>Anbernic RG35XX H</h3><p>Allwinner H700, 640x480, evdev input. Initial integration.</p></a><a class="card" href="trimui-smart-pro.html"><h3>TrimUI Smart Pro</h3><p>Allwinner A133. The default target, with serial pad input.</p></a><a class="card" href="trimui-smart-pro-s.html"><h3>TrimUI Smart Pro S</h3><p>Allwinner A523, Cortex-A55 build, evdev input.</p></a></div>
           <h2>Using RG OS</h2>
-          <div class="grid">
-            <a class="card" href="controls.html"
-              ><h3>Controls and hotkeys</h3>
-              <p>
-                Launcher buttons, RetroArch hotkeys and native port controls.
-              </p></a
-            ><a class="card" href="in-game-menu.html"
-              ><h3>In-game menu</h3>
-              <p>The Menu-button panel and DPAD to joystick.</p></a
-            ><a class="card" href="settings.html"
-              ><h3>Settings reference</h3>
-              <p>Every row in Settings, plus the File Manager.</p></a
-            ><a class="card" href="launchers-and-themes.html"
-              ><h3>Launchers, themes, splash and music</h3>
-              <p>Launchers, themes, startup splash and launcher music.</p></a
-            ><a class="card" href="music-player.html"
-              ><h3>Music player</h3>
-              <p>Tools &gt; Music: songs, tags, cover art, shuffle and repeat.</p></a
-            ><a class="card" href="networking.html"
-              ><h3>Wi-Fi, Bluetooth and SSH</h3>
-              <p>Wi-Fi, Bluetooth and SSH / SFTP.</p></a
-            ><a class="card" href="artwork.html"
-              ><h3>Game artwork (SteamGridDB)</h3>
-              <p>Download cover art from SteamGridDB.</p></a
-            ><a class="card" href="ports.html"
-              ><h3>Native Linux ports</h3>
-              <p>Native Linux ports and PortMaster.</p></a
-            ><a class="card" href="updates.html"
-              ><h3>Offline updates (.tar from the SD card)</h3>
-              <p>Offline .tar updates from the SD card.</p></a
-            >
-          </div>
+          <div class="grid"><a class="card" href="launcher.html"><h3>Launcher, favorites and history</h3><p>Home screen, game lists, favorites, history, clock and battery.</p></a><a class="card" href="controls.html"><h3>Controls and hotkeys</h3><p>Launcher navigation and in-game hotkeys.</p></a><a class="card" href="in-game-menu.html"><h3>In-game menu</h3><p>Resume, restart or quit a running game.</p></a><a class="card" href="settings.html"><h3>Settings reference</h3><p>Timezone, 12-hour clock, brightness and stick options.</p></a><a class="card" href="updates.html"><h3>Updating RG OS</h3><p>Write the new release image; SHARE normally survives.</p></a></div>
           <h2>Systems and games</h2>
-          <div class="grid">
-            <a class="card" href="systems.html"
-              ><h3>Supported systems</h3>
-              <p>
-                Supported systems, file types, default cores and notes per
-                system.
-              </p></a
-            ><a class="card" href="bios.html"
-              ><h3>BIOS files</h3>
-              <p>Which BIOS files each system wants and where they go.</p></a
-            ><a class="card" href="core-installer.html"
-              ><h3>Core Installer</h3>
-              <p>Download more RetroArch cores without reflashing.</p></a
-            >
-          </div>
+          <div class="grid"><a class="card" href="systems.html"><h3>Supported systems</h3><p>14 systems, their folders, file types and cores.</p></a><a class="card" href="bios.html"><h3>BIOS files</h3><p>Which systems use a BIOS file and where it goes.</p></a></div>
           <h2>Help</h2>
-          <div class="grid">
-            <a class="card" href="changelog.html"><h3>Changelog</h3><p>Commit history for RG OS 1.0.0.</p></a>
-          </div>
-          <div class="grid">
-            <a class="card" href="troubleshooting.html"
-              ><h3>Troubleshooting</h3>
-              <p>Black screens, boot problems, evidence files and fixes.</p></a
-            ><a class="card" href="logs.html"
-              ><h3>Logs and diagnostic files</h3>
-              <p>Where logs live and how to read them.</p></a
-            ><a class="card" href="faq.html"
-              ><h3>FAQ</h3>
-              <p>Short answers to common questions.</p></a
-            ><a class="card" href="rg-rotate-spl.html"
-              ><h3>RG Rotate: flashing the SPL</h3>
-              <p>Flash the SPL on an RG Rotate.</p></a
-            >
-          </div>
+          <div class="grid"><a class="card" href="changelog.html"><h3>Changelog</h3><p>Dated commit history from GitHub.</p></a><a class="card" href="troubleshooting.html"><h3>Troubleshooting</h3><p>Black screens, boot problems, dead buttons and fixes.</p></a><a class="card" href="logs.html"><h3>Logs and diagnostic files</h3><p>Where logs live and how to read them.</p></a><a class="card" href="faq.html"><h3>FAQ</h3><p>Short answers to common questions.</p></a></div>
           <h2>Building RG OS</h2>
-          <div class="grid">
-            <a class="card" href="building.html"
-              ><h3>Build options</h3>
-              <p>Every build option in one place.</p></a
-            ><a class="card" href="build-workflow.html"
-              ><h3>Build RGOS in GitHub Actions</h3>
-              <p>Build images in GitHub Actions.</p></a
-            >
-          </div>
-          <h2>Conventions used in these docs</h2>
-          <ul>
-            <li>
-              <strong>ROMS</strong> is the large exFAT partition on the card
-              (<code>/media/roms</code> on the device).
-              <strong>Boot partition</strong> is the small FAT partition
-              labelled <code>RGOS</code> (<code>/boot</code> on the device).
-            </li>
-            <li>
-              Button names follow the RG OS Gamepad layout: A bottom, B right, X
-              left, Y top. If A and B feel swapped, see
-              <em>Swap A / B buttons</em> in
-              <a href="settings.html">Settings reference</a>.
-            </li>
-            <li><strong>Menu</strong> is the hub's Mode button.</li>
-            <li>
-              Device ids used in commands: <code>rg34xxsp</code>,
-              <code>rg35xxh</code>, <code>rg35xxsp</code>,
-              <code>rg-rotate</code>, <code>miniloong</code>.
-            </li>
-          </ul>
+          <div class="grid"><a class="card" href="building.html"><h3>Build options</h3><p>Build images locally with build.sh.</p></a><a class="card" href="build-workflow.html"><h3>Build RGOS in GitHub Actions</h3><p>Build and publish releases from the Actions tab.</p></a></div>
         </article>
+
       </main>
     </div>
     <footer class="sf">
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

@@ -7,10 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Supported devices · RG OS Docs</title>
-    <meta
-      name="description"
-      content="What differs between the RG34XXSP, RG35XX H, RG35XX SP, RG Rotate and MiniLoong Pocket 1."
-    />
+    <meta name="description" content="Which handhelds RG OS runs on, their SoCs, and how well each target has been validated." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -35,39 +32,27 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html" class="on" aria-current="page">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
@@ -75,237 +60,48 @@
       <main>
         <article>
           <h1 id="supported-devices">Supported devices</h1>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>Device</th>
-                  <th>Argument</th>
-                  <th>SoC</th>
-                  <th>Base image</th>
-                  <th>Partition table</th>
-                  <th>ROMS partition</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><a href="rg34xxsp.html">Anbernic RG34XXSP</a></td>
-                  <td><code>rg34xxsp</code></td>
-                  <td>Allwinner H700</td>
-                  <td>ROCKNIX-H700</td>
-                  <td>MBR</td>
-                  <td>3</td>
-                </tr>
-                <tr>
-                  <td><a href="rg35xxh.html">Anbernic RG35XX H</a></td>
-                  <td><code>rg35xxh</code></td>
-                  <td>Allwinner H700</td>
-                  <td>ROCKNIX-H700</td>
-                  <td>MBR</td>
-                  <td>3</td>
-                </tr>
-                <tr>
-                  <td><a href="rg35xxsp.html">Anbernic RG35XX SP</a></td>
-                  <td><code>rg35xxsp</code></td>
-                  <td>Allwinner H700</td>
-                  <td>ROCKNIX-H700</td>
-                  <td>MBR</td>
-                  <td>3</td>
-                </tr>
-                <tr>
-                  <td><a href="rg-rotate.html">Anbernic RG Rotate</a></td>
-                  <td><code>rg-rotate</code></td>
-                  <td>Unisoc T618</td>
-                  <td>ROCKNIX-T618</td>
-                  <td>GPT (<code>uboot</code> partition 3)</td>
-                  <td>4</td>
-                </tr>
-                <tr>
-                  <td><a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a></td>
-                  <td><code>miniloong</code></td>
-                  <td>Rockchip RK3566</td>
-                  <td>AURKNIX-RK3566 (Specific)</td>
-                  <td>MBR</td>
-                  <td>3</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Each device has its own page with its specs, build commands, first
-            boot steps, controls and troubleshooting:
-            <a href="rg34xxsp.html">RG34XXSP</a>,
-            <a href="rg35xxh.html">RG35XX H</a>,
-            <a href="rg35xxsp.html">RG35XX SP</a>,
-            <a href="rg-rotate.html">RG Rotate</a> and
-            <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>.
+          <p class="lead">
+            RG OS supports three handhelds. All three boot with the vendor
+            kernel, bootloader and device tree taken from the matching
+            <a href="https://knulli.org">Knulli</a> release; RG OS replaces the
+            userland with its own.
           </p>
-          <p>
-            The running device is stored in <code>/etc/rgos-device</code>.
-            Offline updates check it, and the menu uses it to pick layouts and
-            hide features.
-          </p>
-          <h2 id="what-differs-between-them">What differs between them</h2>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th></th>
-                  <th><a href="rg34xxsp.html">RG34XXSP</a></th>
-                  <th><a href="rg35xxh.html">RG35XX H</a></th>
-                  <th><a href="rg35xxsp.html">RG35XX SP</a></th>
-                  <th><a href="rg-rotate.html">RG Rotate</a></th>
-                  <th><a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Analog sticks</td>
-                  <td>
-                    enabled per <code>/etc/rgos/input-&lt;device&gt;.json</code>
-                  </td>
-                  <td>same</td>
-                  <td><strong>no</strong> (<code>"analog": false</code>)</td>
-                  <td>
-                    enabled per <code>/etc/rgos/input-&lt;device&gt;.json</code>
-                  </td>
-                  <td>one (left); <code>"sticks": 1</code></td>
-                </tr>
-                <tr>
-                  <td>L2/R2, L3/R3</td>
-                  <td>yes</td>
-                  <td>yes</td>
-                  <td>no</td>
-                  <td>yes</td>
-                  <td>L2/R2 and L3, no R3</td>
-                </tr>
-                <tr>
-                  <td>Bootloader</td>
-                  <td>stock U-Boot on the card, per RAM type</td>
-                  <td>same</td>
-                  <td>same</td>
-                  <td>SPL flashed once, U-Boot on card</td>
-                  <td>stock RK3566 U-Boot on the card, no SPL</td>
-                </tr>
-                <tr>
-                  <td>RAM type</td>
-                  <td>build target <code>H700_DDR4</code> or <code>H700_DDR3</code></td>
-                  <td>same</td>
-                  <td>same</td>
-                  <td>not applicable (<code>T618</code>)</td>
-                  <td>not applicable (<code>RK3566</code>)</td>
-                </tr>
-                <tr>
-                  <td>Panel revision</td>
-                  <td>which <code>.dtb</code> you copy to <code>dtb.img</code> (<code>...-sp</code> or <code>...-sp-v2-panel</code>)</td>
-                  <td>which <code>.dtb</code> you copy (<code>...-h</code> or <code>...-h-rev6-panel</code>)</td>
-                  <td>which <code>.dtb</code> you copy (<code>...-sp</code> or <code>...-sp-rev6-panel</code>)</td>
-                  <td>not applicable</td>
-                  <td>not applicable</td>
-                </tr>
-                <tr>
-                  <td>GameCube</td>
-                  <td>yes (light games)</td>
-                  <td>yes (light games)</td>
-                  <td>yes (light games)</td>
-                  <td>yes (Dolphin libretro)</td>
-                  <td>not shipped</td>
-                </tr>
-                <tr>
-                  <td>Device tree file</td>
-                  <td><code>dtb.img</code>, copied from <code>device_trees/sun50i-h700-anbernic-rg34xx-sp.dtb</code></td>
-                  <td><code>dtb.img</code>, copied from <code>device_trees/sun50i-h700-anbernic-rg35xx-h.dtb</code></td>
-                  <td><code>dtb.img</code>, copied from <code>device_trees/sun50i-h700-anbernic-rg35xx-sp.dtb</code></td>
-                  <td><code>dtb.img</code>, copied from <code>device_trees/ums512-rg-rotate.dtb</code></td>
-                  <td><code>dtb.img</code>, copied from <code>miniloong.dtb</code></td>
-                </tr>
-                <tr>
-                  <td>Image</td>
-                  <td colspan="3"><code>h700-ddr4-rgos.img</code> or <code>h700-ddr3-rgos.img</code> (one image for all three)</td>
-                  <td><code>rg-rotate-rgos.img</code></td>
-                  <td><code>miniloong-rgos.img</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Notes:</p>
+          <div class="tw"><table><thead><tr><th>Device</th><th>SoC</th><th>Screen</th><th>Knulli boot source</th><th>Build id</th></tr></thead><tbody><tr><td><a href="rg35xxh.html">Anbernic RG35XX H</a></td><td>Allwinner H700 (Cortex-A53)</td><td>3.5 in, 640x480</td><td><code>h700 / rg35xx-h</code></td><td><code>anbernic-rg35xx-h</code></td></tr><tr><td><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></td><td>Allwinner A133 (TG5040)</td><td>Portrait panel, drawn rotated 90&deg;</td><td><code>a133 / trimui-smart-pro</code></td><td><code>trimui-smart-pro</code></td></tr><tr><td><a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a></td><td>Allwinner A523 / T527 (TG5050, Cortex-A55)</td><td>1280x720 class</td><td><code>t527 / trimui-smart-pro-s</code></td><td><code>trimui-smart-pro-s</code></td></tr></tbody></table></div>
+          <h2 id="validation">Validation status</h2>
           <ul>
-            <li>
-              The MiniLoong Pocket 1 has one analog stick (left) and a 960x720
-              (4:3) screen. It uses the 720x540 menu layout, scaled up, with a native
-              960x720 boot logo and startup splash. Its
-              input profile sets <code>"sticks": 1</code>, so the right stick
-              and R3 are not published, mapped or calibrated. See
-              <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>.
-            </li>
-            <li>
-              The RG35XX SP's screen is 640x480, so it uses the same 720x540
-              menu layout and startup video as the RG35XX H.
-            </li>
-            <li>
-              The RG35XX SP has its own RetroArch config
-              (<code>config/retroarch-rg35xxsp.cfg</code>) and input profile:
-              the stick axes and L3/R3 are unbound, and fast-forward and rewind
-              move to <strong>Menu + Up</strong> and
-              <strong>Menu + Down</strong>. See
-              <a href="controls.html">Controls and hotkeys</a>.
-            </li>
-            <li>
-              Because the H700 image is MBR, there is no
-              <code>uboot</code> partition and no SPL to flash on those
-              consoles.
-            </li>
-            <li>
-              The Rotate boots Android from internal storage when the card's
-              U-Boot cannot start Linux. See
-              <a href="rg-rotate.html">RG Rotate</a> and
-              <a href="troubleshooting.html">Troubleshooting</a>.
-            </li>
+            <li><strong>TrimUI Smart Pro</strong> is the default and best-tested target. Input comes from two serial pad controllers.</li>
+            <li><strong>TrimUI Smart Pro S</strong> is a separate A523 target with its own Cortex-A55 build. It prefers the kernel's evdev gamepad and trusts the framebuffer geometry the kernel reports. It still needs boot-testing on a real unit.</li>
+            <li><strong>Anbernic RG35XX H</strong> is an initial integration on the Knulli H700 kernel. It has not been boot-tested on a physical unit yet.</li>
           </ul>
-          <h2 id="panel-revisions-and-ram-types">
-            Panel revisions, RAM types and dtb.img
-          </h2>
+          <blockquote>
+            A successful build is not proof of hardware compatibility. Do not
+            flash an image for the RG35XX H or Smart Pro S to a card that
+            holds data you need to keep.
+          </blockquote>
+          <h2 id="features">What works on each device</h2>
+          <div class="tw"><table><thead><tr><th></th><th>RG35XX H</th><th>Smart Pro</th><th>Smart Pro S</th></tr></thead><tbody><tr><td>Launcher and 14 systems</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Input</td><td>evdev gamepad</td><td>Serial pad MCUs</td><td>evdev (serial fallback)</td></tr><tr><td>Analog sticks</td><td>Via evdev</td><td>Both sticks</td><td>Via evdev</td></tr><tr><td>Battery indicator</td><td>If the board reports one</td><td>If the board reports one</td><td>If the board reports one</td></tr><tr><td>Boot log collector</td><td>No</td><td>No</td><td>Yes</td></tr></tbody></table></div>
           <p>
-            RG OS is built per chipset, and no image ships a
-            <code>dtb.img</code>. After flashing, copy the <code>.dtb</code>
-            of your console from <code>device_trees/</code> to the root of the
-            boot partition and rename the copy to <code>dtb.img</code> (RG
-            Rotate: <code>ums512-rg-rotate.dtb</code>; MiniLoong:
-            <code>miniloong.dtb</code>). The console does not boot without it.
-            For the three H700 consoles two independent choices decide
-            whether the screen works:
+            Wi-Fi, Bluetooth, HDMI output and the second microSD slot of the
+            RG35XX H are only available to the extent the Knulli kernel and
+            modules expose them. RG OS has no configuration screens for them.
           </p>
-          <ol>
-            <li>
-              <strong>RAM type</strong>: the <code>H700_DDR4</code> or the
-              <code>H700_DDR3</code> image. A mismatch is a black screen with
-              nothing written to the card.
-            </li>
-            <li>
-              <strong>Panel revision</strong>: the standard device tree, or the
-              alternate tree (<code>-v2-panel</code> on the RG34XXSP,
-              <code>-rev6-panel</code> on the RG35XX H and SP), copied as
-              <code>dtb.img</code>. A wrong choice gives a black or garbled
-              screen, but the card still boots far enough to write
-              <code>rgos-initramfs.txt</code>. Swap the file; no rebuild is
-              needed.
-            </li>
-          </ol>
+          <h2 id="not-supported">Not supported</h2>
           <p>
-            With an unknown console, try the four combinations. The RAM type
-            matters only for fresh images; offline updates reuse the U-Boot
-            already on the card and keep your <code>dtb.img</code>. A device
-            tree of another console boots RG OS as an RG35XX H; put the console
-            id in <code>rgos-device.txt</code> on the boot partition to force
-            one.
+            Other handhelds are not supported, including the RG34XXSP, RG35XX
+            SP, RG Rotate and MiniLoong Pocket 1 that earlier RG OS releases
+            targeted. Do not flash a RG OS image meant for one device to
+            another.
           </p>
+          <h2 id="device-pages">Device pages</h2>
+          <ul>
+            <li><a href="rg35xxh.html">Anbernic RG35XX H</a></li>
+            <li><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></li>
+            <li><a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a></li>
+          </ul>
         </article>
         <div class="pn">
-          <a href="add-games.html"
-            ><small>Previous</small>Add games</a
-          ><a class="r" href="rg34xxsp.html"
-            ><small>Next</small>RG34XXSP</a
-          >
+          <a href="add-games.html"><small>Previous</small>Add games</a>
+          <a class="r" href="sd-card-layout.html"><small>Next</small>SD card layout</a>
         </div>
       </main>
     </div>
@@ -313,17 +109,15 @@
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

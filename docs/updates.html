@@ -6,8 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Offline updates (.tar from the SD card) · RG OS Docs</title>
-    <meta name="description" content="Offline .tar updates from the SD card." />
+    <title>Updating RG OS · RG OS Docs</title>
+    <meta name="description" content="How to update RG OS: write the new release image to the card. Your SHARE partition normally survives." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -32,205 +32,65 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html" class="on" aria-current="page"
-          >Offline updates (.tar from the SD card)</a
-        >
+        <a href="updates.html" class="on" aria-current="page">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
       </aside>
       <main>
         <article>
-          <h1 id="offline-updates-tar-from-the-sd-card">
-            Offline updates (.tar from the SD card)
-          </h1>
-          <nav class="otp" aria-label="On this page">
-            <b>On this page</b
-            ><a href="#what-an-update-does-and-does-not-touch"
-              >What an update does and does not touch</a
-            ><a href="#build">Build</a><a href="#install">Install</a
-            ><a href="#safety">Safety</a
-            ><a href="#if-an-update-fails">If an update fails</a>
-          </nav>
-          <p>
-            RG OS (all five devices: RG34XXSP, RG35XX H, RG35XX SP, RG
-            Rotate and MiniLoong Pocket 1) boots a Debian squashfs (<code>SYSTEM</code>) plus a small
-            initramfs from the FAT boot partition. An update replaces files on
-            that partition: <code>SYSTEM</code> (and its <code>.md5</code>),
-            <code>rgos-initrd.cpio</code>, and optionally <code>KERNEL</code>,
-            the device tree of the RG Rotate or MiniLoong Pocket 1 (on the H700 chipsets the <code>dtb.img</code> you copied is never replaced) and
-            <code>extlinux/extlinux.conf</code>.
+          <h1 id="updating-rg-os">Updating RG OS</h1>
+          <p class="lead">
+            RG OS has no in-place updater and no <code>update/</code> folder.
+            To update, write the newest release image for your device to the
+            card, exactly like a first install.
           </p>
-          <h2 id="what-an-update-does-and-does-not-touch">
-            What an update does and does not touch
-          </h2>
-          <p>
-            An update only replaces system files on the boot partition. Your
-            ROMS partition (games, saves, states, BIOS, artwork, music,
-            favourites) is never modified. Updates do not replace the U-Boot
-            already on the card and keep your <code>dtb.img</code>, so changing
-            the RAM type of an H700 console needs a new image (the other
-            chipset; <a href="troubleshooting.html">Troubleshooting</a>). A
-            different panel only needs another <code>dtb.img</code>.
-          </p>
-          <h2 id="build">Build</h2>
-          <p>
-            A chipset is always required (<code>./build.sh</code> alone does
-            nothing); an update only installs on the chipset it was built for.
-            The manifest <code>device</code> is the chipset
-            (<code>h700-ddr4</code>, <code>h700-ddr3</code>,
-            <code>rg-rotate</code> or <code>miniloong</code>) and must match
-            <code>/etc/rgos-chipset</code> on the console; the tar name carries
-            it too, and an update folder that holds the tars of several
-            chipsets is fine: the right one is picked.
-          </p>
-          <pre><code>sudo ./build.sh H700_DDR4 update                      # pack out/rgos-update-h700-ddr4-&lt;id&gt;.tar
-sudo ./build.sh H700_DDR3 update                      # pack out/rgos-update-h700-ddr3-&lt;id&gt;.tar
-sudo ./build.sh rg-rotate update                      # pack out/rgos-update-rg-rotate-&lt;id&gt;.tar
-sudo ./build.sh miniloong update                      # pack out/rgos-update-miniloong-&lt;id&gt;.tar
-sudo ./build.sh all update                            # all four, with the same id
-UPDATE_ID=2026.11-rc1 sudo -E ./build.sh H700_DDR4 update   # custom id (default: timestamp)
-UPDATE_EXTLINUX=1 sudo -E ./build.sh H700_DDR4 update       # also include extlinux.conf
-</code></pre>
-          <p>
-            The tar holds <code>SYSTEM</code> (and <code>SYSTEM.md5</code>)
-            and <code>rgos-initrd.cpio</code>. It never carries the H700
-            <code>dtb.img</code>. The same tar can be built in GitHub Actions
-            (<code>artifact</code> = <code>update-tar</code>).
-          </p>
-          <h2 id="install">Install</h2>
+          <h2 id="steps">Steps</h2>
           <ol>
-            <li>
-              Copy the tar into a folder named <code>update</code> in the root
-              of the exFAT (or FAT/ext4) ROMS partition (or on the FAT boot
-              partition when the card has no ROMS partition).
-            </li>
-            <li>
-              Boot the device. The console shows the update progress, the files
-              are staged and verified, then it reboots by itself.
-            </li>
+            <li>Back up the SHARE partition (<code>roms/</code>, <code>saves/</code>, <code>states/</code>, <code>bios/</code> and <code>config/</code>) to your computer.</li>
+            <li>Download the new image from the <a href="https://github.com/RGOS-CFW/RGOS/releases/latest">latest release</a>. Image names include the release date, e.g. <code>RGOS-trimui-smart-pro-YYYYMMDD.img.gz</code>.</li>
+            <li>Write it to the same card with your image-writing application (<a href="install-guide.html">Install guide</a>).</li>
+            <li>Boot the handheld. If the existing SHARE partition was adopted, your games, saves and settings are still there.</li>
           </ol>
+          <h2 id="share">Does SHARE survive?</h2>
           <p>
-            Afterwards the tar is renamed to <code>.applied</code> (or
-            <code>.failed</code>), and <code>update/rgos-update.log</code> gets
-            a result line. The installed build id is stored in
-            <code>rgos-update.id</code> on the boot partition; a tar with that
-            id is skipped.
+            When RG OS boots and finds a valid exFAT volume of the right size
+            where SHARE belongs, it keeps it instead of formatting. This is
+            designed for exactly this case, but a different card size or a
+            failed write can change the outcome. Treat the backup as
+            required, not optional.
           </p>
-          <h2 id="safety">Safety</h2>
-          <ul>
-            <li>
-              Files are staged as <code>*.new</code>, fsynced and SHA-256
-              checked before anything is replaced.
-            </li>
-            <li>
-              Wrong device (<code>manifest.json</code> <code>device</code> must
-              match <code>/etc/rgos-device</code>, i.e. <code>rg-rotate</code>,
-              <code>rg34xxsp</code>, <code>rg35xxh</code> or
-              <code>rg35xxsp</code> or <code>miniloong</code>), unknown files, bad paths, damaged tar, too
-              little free space: nothing is changed and the old system boots.
-            </li>
-            <li>
-              During the install the old copy of each replaced file is renamed
-              to <code>&lt;name&gt;.prev</code>, so any failure can restore it
-              (and an interrupted update can still boot from
-              <code>SYSTEM.prev</code>). Once the new files are in place, the
-              build id is written and everything is synced, the
-              <code>.prev</code> copies are deleted, so a successful update no
-              longer leaves an old <code>SYSTEM</code> on the boot partition.
-            </li>
-            <li>
-              A card too small to hold the old and the new
-              <code>SYSTEM</code> together still replaces <code>SYSTEM</code>
-              in place (the tar is verified first), as before.
-            </li>
-          </ul>
+          <h2 id="release-names">Release names</h2>
           <p>
-            Manual test on a PC: <code>rgos-update apply TAR BOOTDIR</code> (set
-            <code>RGOS_DEVICE_FILE</code>, <code>RGOS_UPDATE_LOG</code>,
-            <code>RGOS_UPDATE_TTY</code> to local paths).
-          </p>
-          <h2 id="if-an-update-fails">If an update fails</h2>
-          <ul>
-            <li>
-              The console stops at <em>RG OS: waiting for the boot partition</em>
-              after an update: the old <code>SYSTEM</code> was removed to make
-              room and the new one was never finished. With the current
-              initramfs it boots from <code>SYSTEM.prev</code> or
-              <code>SYSTEM.new</code> when one exists; otherwise copy
-              <code>SYSTEM</code> from the tar's <code>boot/</code> folder onto
-              the FAT partition from a PC. See
-              <a href="troubleshooting.html#stuck-waiting-for-the-boot-partition">Troubleshooting</a>.
-            </li>
-            <li>
-              The reason is the last line of
-              <code>update/rgos-update.log</code> (next to the tar) and is also
-              shown on the console. The tar is renamed <code>*.failed</code>;
-              rename it back to <code>.tar</code> after fixing the cause to
-              retry.
-            </li>
-            <li>
-              <code>not enough free space</code>: the new files are staged
-              beside the old ones, so the FAT partition needs about the size of
-              the new <code>SYSTEM</code>/initramfs free. The error says how
-              many MiB are missing. Before giving up, the updater also frees
-              the old copies of files staged by an earlier update when that is
-              what makes the new one fit. Images are built with
-              <code>BOOT_HEADROOM_MB=auto</code> (the size of
-              <code>SYSTEM</code> plus 64&nbsp;MiB), so the next update fits
-              next to the old <code>SYSTEM</code>. A card flashed from an older
-              image with less headroom may still be too small: reflash it, or
-              use an image built with a larger
-              <code>BOOT_HEADROOM_MB</code>.
-            </li>
-            <li>
-              <code>boot partition is not writable</code>: the FAT partition was
-              mounted read-only (dirty flag); repair it on a PC.
-            </li>
-          </ul>
-          <p>
-            See also: <a href="build-workflow.html">Build RGOS in GitHub Actions</a> for
-            building the tar in GitHub Actions,
-            <a href="building.html">Build options</a> for every option.
+            Releases are tagged by build date (<code>YYYYMMDD</code>, with an
+            optional suffix) and publish one image per device plus a
+            <code>SHA256SUMS</code> file. The <a href="changelog.html">Changelog</a>
+            lists what changed.
           </p>
         </article>
         <div class="pn">
-          <a href="ports.html"><small>Previous</small>Native Linux ports</a
-          ><a class="r" href="systems.html"
-            ><small>Next</small>Supported systems</a
-          >
+          <a href="settings.html"><small>Previous</small>Settings reference</a>
+          <a class="r" href="systems.html"><small>Next</small>Supported systems</a>
         </div>
       </main>
     </div>
@@ -238,17 +98,15 @@ UPDATE_EXTLINUX=1 sudo -E ./build.sh H700_DDR4 update       # also include extli
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

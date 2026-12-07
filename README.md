@@ -1,1 +1,1 @@
-This is the main website for RG OS. Feel free to create a PR and contribute.
+This is the main website for RG OS, an open source Linux emulation distribution for retro handhelds built on Buildroot using the Knulli Linux kernel and Device Trees. Feel free to create a PR and contribute.

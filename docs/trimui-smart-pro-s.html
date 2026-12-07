@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>TrimUI Smart Pro S · RG OS Docs</title>
+    <meta name="description" content="RG OS on the TrimUI Smart Pro S (Allwinner A523, TG5050): evdev input, framebuffer handling, storage and diagnostics." />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("rgos-theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <nav class="top">
+      <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button
+      ><a class="brand" href="../index.html"
+        ><b>RG <i>OS</i></b></a
+      ><span class="crumb"><a href="index.html">Docs</a></span
+      ><a class="lk" href="../index.html#download">Download</a
+      ><button id="th" aria-label="Toggle theme">◐</button>
+    </nav>
+    <div id="bd"></div>
+    <div class="wrap">
+      <aside id="sb" aria-label="Documentation">
+        <a class="home" href="index.html">Documentation home</a>
+        <h4>Start here</h4>
+        <a href="getting-started.html">Getting started</a>
+        <a href="install-guide.html">Install guide</a>
+        <a href="add-games.html">Add games</a>
+        <a href="devices.html">Supported devices</a>
+        <a href="sd-card-layout.html">SD card layout</a>
+        <h4>Devices</h4>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html" class="on" aria-current="page">TrimUI Smart Pro S</a>
+        <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
+        <a href="controls.html">Controls and hotkeys</a>
+        <a href="in-game-menu.html">In-game menu</a>
+        <a href="settings.html">Settings reference</a>
+        <a href="updates.html">Updating RG OS</a>
+        <h4>Systems and games</h4>
+        <a href="systems.html">Supported systems</a>
+        <a href="bios.html">BIOS files</a>
+        <h4>Help</h4>
+        <a href="changelog.html">Changelog</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="logs.html">Logs and diagnostic files</a>
+        <a href="faq.html">FAQ</a>
+        <h4>Building RG OS</h4>
+        <a href="building.html">Build options</a>
+        <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
+      </aside>
+      <main>
+        <article>
+          <h1 id="trimui-smart-pro-s">TrimUI Smart Pro S</h1>
+          <p class="lead">
+            Allwinner A523 (TG5050), Cortex-A55. The Smart Pro S is a separate
+            RG OS target. It is <strong>not</strong> the
+            <a href="trimui-smart-pro.html">Smart Pro</a>, and it does not use
+            the Smart Pro's CPU profile or hardware assumptions.
+          </p>
+          <blockquote>
+            A successful build is not proof of hardware compatibility. This
+            target still needs boot-testing on a real Smart Pro S.
+          </blockquote>
+          <h2 id="architecture">Target architecture</h2>
+          <div class="tw"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>SoC</td><td>Allwinner A523, ARM64 Cortex-A55</td></tr><tr><td>Display</td><td>1280x720 class panel; the launcher trusts the geometry and stride the kernel reports</td></tr><tr><td>Kernel and boot chain</td><td>Matching Knulli vendor bootloader, kernel and DTB. Mainline A523 is not the default because its display pipeline does not produce a usable image on hardware yet</td></tr><tr><td>Userland</td><td>Dedicated Buildroot defconfig for Cortex-A55 (<code>rgos_tsps_defconfig</code>)</td></tr><tr><td>Kernel modules</td><td>The display driver may be a module in Knulli's root file system; the build can copy it with <code>tools/grab_kmods.sh</code></td></tr></tbody></table></div>
+          <h2 id="input">Input</h2>
+          <p>
+            The launcher scans <code>/dev/input/event*</code>, finds
+            gamepad-capable devices and forwards their key and axis events to
+            the RG OS virtual gamepad. To use the legacy serial MCU parser on a
+            kernel that only exposes serial streams, add
+            <code>rgos.padl=ttyAS7 rgos.padr=ttyAS5</code> to the kernel
+            command line. No GPIO is driven by default.
+          </p>
+          <h2 id="storage">Image layout and storage</h2>
+          <p>
+            RG OS keeps the device's GPT identities, reads the table by
+            partition name and writes its boot image and payload to the Smart
+            Pro S partitions (<code>userdata</code> holds the RetroArch
+            payload). The first boot creates the exFAT SHARE partition in the
+            free space; nothing is moved or shrunk. See
+            <a href="sd-card-layout.html">SD card layout</a>.
+          </p>
+          <h2 id="diagnostics">Diagnostics</h2>
+          <p>
+            The boot log collector stays enabled on this target. It records the
+            kernel command line, framebuffer and DRM nodes, loaded modules,
+            process list, kernel log, first-boot SHARE output and launcher
+            progress to a reserved area of the card. Read it with:
+          </p>
+<pre><code>python3 tools/read_log.py /dev/sdX            # Linux
+python3 tools/read_log.py \\.\PhysicalDrive2   # Windows, elevated terminal</code></pre>
+          <p>See <a href="logs.html">Logs and diagnostic files</a>.</p>
+          <h2 id="validate">What to verify on a real unit</h2>
+          <ol>
+            <li>The kernel reaches <code>/init</code> and creates SHARE.</li>
+            <li><code>/dev/fb0</code> exists and its reported size, line length and virtual size match the panel.</li>
+            <li>The controller appears as an evdev gamepad, or the serial counters receive valid frames.</li>
+            <li>All kernel modules and firmware the vendor kernel needs are available at boot.</li>
+            <li>Sleep, reboot and power-off work.</li>
+          </ol>
+          <h2 id="overrides">Command line overrides</h2>
+          <div class="tw"><table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody><tr><td><code>rgos.padl=ttyAS7</code> <code>rgos.padr=ttyAS5</code></td><td>Serial controller endpoints</td></tr><tr><td><code>rgos.baud=9600</code></td><td>Serial baud rate</td></tr><tr><td><code>rgos.pwr=</code></td><td>Explicitly disable GPIO handling; a non-empty value is only for a confirmed board pinout</td></tr><tr><td><code>rgos.fb=native</code></td><td>Use the kernel-reported framebuffer geometry</td></tr><tr><td><code>rgos.fb=portrait</code></td><td>Force the portrait interpretation only if a boot log proves it is needed</td></tr><tr><td><code>rgos.rot=0|90|180|270</code></td><td>Display rotation</td></tr><tr><td><code>rgos.tz=&lt;POSIX TZ&gt;</code></td><td>Initial timezone; the saved SHARE setting takes precedence</td></tr></tbody></table></div>
+        </article>
+        <div class="pn">
+          <a href="trimui-smart-pro.html"><small>Previous</small>TrimUI Smart Pro</a>
+          <a class="r" href="launcher.html"><small>Next</small>Launcher, favorites and history</a>
+        </div>
+      </main>
+    </div>
+    <footer class="sf">
+      <div class="sfi">
+        <div class="sfb">
+          <b>RG <i>OS</i></b>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
+        </div>
+        <div class="sfl">
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
+          ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
+          ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
+        </div>
+        <p class="sfn">
+          RG OS is open source. RG OS does not provide games or BIOS files.
+        </p>
+      </div>
+    </footer>
+    <script src="docs.js"></script>
+  </body>
+</html>

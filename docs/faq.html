@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>FAQ · RG OS Docs</title>
-    <meta name="description" content="Short answers to common questions." />
+    <meta name="description" content="Short answers to common questions about RG OS." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -32,39 +32,27 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html" class="on" aria-current="page">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
@@ -73,93 +61,52 @@
         <article>
           <h1 id="faq">FAQ</h1>
           <p>
-            <strong>Which devices are supported?</strong> RG34XXSP, RG35XX H,
-            RG35XX SP, RG Rotate and MiniLoong Pocket 1 (<a href="devices.html">Supported devices</a>).
+            <strong>Which devices are supported?</strong> The Anbernic RG35XX H, TrimUI Smart Pro and TrimUI Smart Pro S (<a href="devices.html">Supported devices</a>).
           </p>
           <p>
-            <strong>Black screen on an H700 console.</strong> Almost always a
-            missing <code>dtb.img</code> (copy your console's <code>.dtb</code> to the boot
-            partition root as <code>dtb.img</code> after flashing), the wrong RAM
-            type (DDR4 vs DDR3 image) or the wrong panel revision (try the
-            <code>-panel</code> device tree). See
-            <a href="troubleshooting.html">Troubleshooting</a>.
+            <strong>What is RG OS built on?</strong> Buildroot, with the Linux kernel, bootloader and device trees from <a href="https://knulli.org">Knulli</a>. RG OS does not ship its own kernel.
           </p>
           <p>
-            <strong>Where do my ROMs go?</strong>
-            <code>&lt;ROMS&gt;/roms/&lt;system&gt;/</code>. See
-            <a href="systems.html">Supported systems</a>.
+            <strong>Which systems does it run?</strong> 14: NES, Atari 2600/5200/7800, Game Boy, Game Boy Color, Game Boy Advance, Game Gear, Master System, Genesis, Capcom CPS1/2/3 and FinalBurn Neo (<a href="systems.html">Supported systems</a>).
           </p>
           <p>
-            <strong>A system is missing from the menu.</strong> Its core is not
-            installed in the image, or the build of that core failed. See
-            <a href="systems.html">Supported systems</a>.
+            <strong>Where do my ROMs go?</strong> <code>roms/&lt;system&gt;/</code> on the SHARE partition (<a href="add-games.html">Add games</a>).
           </p>
           <p>
-            <strong>A game starts then closes.</strong> Read
-            <code>rgos-retroarch.txt</code> (or <code>rgos-native.txt</code> for
-            ports) in the <code>logs</code> folder on the boot partition. A missing BIOS is a common cause (<a
-              href="bios.html"
-              >BIOS files</a
-            >).
+            <strong>A system is missing from the menu.</strong> Its folder has no file with an accepted extension, or the folder name is wrong. See <a href="systems.html">Supported systems</a>.
           </p>
           <p>
-            <strong>Buttons are wrong.</strong>
-            <em>Settings &gt; Swap A / B buttons</em>, or <em>Map buttons</em>.
+            <strong>A game starts then closes.</strong> Read <code>logs/retroarch.log</code> and <code>logs/rgos.log</code> on the SHARE partition. A missing BIOS is a common cause (<a href="bios.html">BIOS files</a>).
           </p>
           <p>
-            <strong>Does it support Wii?</strong> No. GameCube only, and on the
-            RG Rotate and the H700 consoles (RG34XXSP, RG35XX H, RG35XX SP), not
-            the MiniLoong. The H700 consoles are much weaker, so only light games
-            run well (<a href="systems.html#nintendo-gamecube">Nintendo GameCube</a>).
+            <strong>How do I exit a game?</strong> Press <strong>Select + Start</strong>, or open the <a href="in-game-menu.html">in-game menu</a> with <strong>Menu</strong> and choose Quit game.
           </p>
           <p>
-            <strong>Can I update without reflashing?</strong> Yes. Build an
-            update <code>.tar</code> and put it in <code>update/</code> on the
-            ROMS partition (<a href="updates.html">Offline updates</a>).
+            <strong>Can I update without reflashing?</strong> No. Write the new release image to the card; your SHARE partition normally survives (<a href="updates.html">Updating RG OS</a>).
           </p>
           <p>
-            <strong>Does an update change my games and saves?</strong> No.
-            Updates only replace files on the boot partition.
+            <strong>Does an update delete my games?</strong> It is designed not to, but back up first. A re-flash erases everything outside the SHARE partition, and a different card size or failed write can affect SHARE too.
           </p>
           <p>
-            <strong
-              >Do I need to flash anything special on the RG Rotate?</strong
-            >
-            Yes, the SPL, once (<a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a
-            >).
+            <strong>Is there Wi-Fi, Bluetooth, SSH or PortMaster?</strong> RG OS has no network settings, SSH server, PortMaster or music player. Hardware radios are only available to the extent the Knulli kernel exposes them.
           </p>
           <p>
-            <strong>How do I get covers?</strong>
-            <a href="artwork.html">Game artwork</a>.
+            <strong>Can I change the theme or launcher?</strong> No. RG OS has a single launcher.
           </p>
           <p>
-            <strong>How do I run Linux ports?</strong> Use PortMaster from
-            Tools, or drop <code>.sh</code> launchers or ARM64 / 32-bit ARM
-            executables (any file name) in <code>roms/ports/</code> (<a
-              href="ports.html"
-              >Native Linux ports</a
-            >).
+            <strong>How do I set the clock?</strong> <strong>Settings &gt; General &gt; Timezone</strong>. If the system time has never been set, the clock shows <code>--:--</code> instead of a wrong time.
           </p>
           <p>
-            <strong>Is the SSH password safe?</strong> The default is
-            <code>rgos</code>; change it or switch SSH off (<a
-              href="networking.html"
-              >Wi-Fi, Bluetooth and SSH</a
-            >).
+            <strong>Is the RG35XX H or Smart Pro S fully tested?</strong> Not yet. They are early integrations that still need validation on real hardware (<a href="devices.html">Supported devices</a>).
           </p>
           <p>
-            <strong>Licensing.</strong> RG OS code is MIT licensed; third-party
-            components keep their own licenses
-            (<code>THIRD-PARTY-NOTICES.md</code>). RG OS does not provide games
-            or BIOS files.
+            <strong>Where do I get help?</strong> Join the <a href="https://discord.gg/PmQeRvpGa">Discord</a>, or open an issue on <a href="https://github.com/RGOS-CFW/RGOS">GitHub</a>.
           </p>
+
         </article>
         <div class="pn">
-          <a href="logs.html"
-            ><small>Previous</small>Logs and diagnostic files</a
-          ><a class="r" href="rg-rotate-spl.html"
-            ><small>Next</small>RG Rotate: flashing the SPL</a
-          >
+          <a href="logs.html"><small>Previous</small>Logs and diagnostic files</a>
+          <a class="r" href="building.html"><small>Next</small>Build options</a>
         </div>
       </main>
     </div>
@@ -167,17 +114,15 @@
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>

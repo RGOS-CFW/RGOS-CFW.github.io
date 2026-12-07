@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Build options · RG OS Docs</title>
-    <meta name="description" content="Every build option in one place." />
+    <meta name="description" content="Build RG OS images locally with build.sh: devices, environment variables, kernel command line and tests." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -32,39 +32,27 @@
         <h4>Start here</h4>
         <a href="getting-started.html">Getting started</a>
         <a href="install-guide.html">Install guide</a>
-        <a href="installer.html">First-boot installer</a>
         <a href="add-games.html">Add games</a>
         <a href="devices.html">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
-        <a href="rg34xxsp.html">RG34XXSP</a>
-        <a href="rg35xxh.html">RG35XX H</a>
-        <a href="rg35xxsp.html">RG35XX SP</a>
-        <a href="rg-rotate.html">RG Rotate</a>
-        <a href="miniloong-pocket-1.html">MiniLoong Pocket 1</a>
+        <a href="rg35xxh.html">Anbernic RG35XX H</a>
+        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
+        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
+        <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
         <a href="in-game-menu.html">In-game menu</a>
         <a href="settings.html">Settings reference</a>
-        <a href="hdmi.html">Mini-HDMI output</a>
-        <a href="launchers-and-themes.html"
-          >Launchers, themes, splash and music</a
-        >
-        <a href="music-player.html">Music player</a>
-        <a href="networking.html">Wi-Fi, Bluetooth and SSH</a>
-        <a href="artwork.html">Game artwork (SteamGridDB)</a>
-        <a href="ports.html">Native Linux ports</a>
-        <a href="updates.html">Offline updates (.tar from the SD card)</a>
+        <a href="updates.html">Updating RG OS</a>
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
-        <a href="core-installer.html">Core Installer</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
         <a href="logs.html">Logs and diagnostic files</a>
         <a href="faq.html">FAQ</a>
-        <a href="rg-rotate-spl.html">RG Rotate: flashing the SPL</a>
         <h4>Building RG OS</h4>
         <a href="building.html" class="on" aria-current="page">Build options</a>
         <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
@@ -72,617 +60,62 @@
       <main>
         <article>
           <h1 id="build-options">Build options</h1>
-          <nav class="otp" aria-label="On this page">
-            <b>On this page</b><a href="#chipsets">Chipsets and device trees</a
-            ><a href="#host-requirements">Host requirements</a
-            ><a href="#environment-variables">Environment variables</a
-            ><a href="#image-size">Image size</a
-            ><a href="#prebuilt-cores">Prebuilt cores</a
-            ><a href="#core-versions">Core versions</a
-            ><a href="#bundled-content">Bundled content</a>
-          </nav>
-          <pre><code>sudo ./build.sh &lt;chipset&gt; [installer|update]
-sudo ./build.sh update-img [chipset]
-</code></pre>
-          <p>
-            RG OS is built <strong>per chipset</strong>, like ROCKNIX, not per
-            console. One H700 image serves the RG34XXSP, RG35XX H and RG35XX
-            SP. The chipset argument is not case sensitive and accepts
-            <code>_</code> or <code>-</code>. With no chipset the script only
-            prints usage. Output goes to <code>out/</code>; work files go to
-            <code>work/&lt;chipset&gt;/</code>.
+          <p class="lead">
+            RG OS is built with <code>build.sh</code>. It downloads a Knulli
+            release image for the boot files, cross-builds the userland with
+            Buildroot, packs RetroArch and the cores, and assembles a
+            compressed SD card image in <code>out/</code>.
           </p>
-          <h2 id="chipsets">Chipsets and device trees</h2>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>Chipset</th>
-                  <th>Consoles</th>
-                  <th>Installer image</th>
-                  <th>Stock base image</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>H700_DDR4</code></td>
-                  <td>RG34XXSP, RG35XX H, RG35XX SP with DDR4 RAM</td>
-                  <td><code>out/h700-ddr4-rgos-installer.img</code></td>
-                  <td>ROCKNIX-H700 (<code>-DDR4</code>)</td>
-                </tr>
-                <tr>
-                  <td><code>H700_DDR3</code></td>
-                  <td>the same consoles with DDR3 RAM</td>
-                  <td><code>out/h700-ddr3-rgos-installer.img</code></td>
-                  <td>ROCKNIX-H700 (<code>-DDR3</code>)</td>
-                </tr>
-                <tr>
-                  <td><code>T618</code> (or <code>rg-rotate</code>)</td>
-                  <td>Anbernic RG Rotate</td>
-                  <td><code>out/rg-rotate-rgos-installer.img</code></td>
-                  <td>ROCKNIX-T618 (beebono's beta build, <code>beta-20260818</code>)</td>
-                </tr>
-                <tr>
-                  <td><code>RK3566</code> (or <code>miniloong</code>)</td>
-                  <td>MiniLoong Pocket 1</td>
-                  <td><code>out/miniloong-rgos-installer.img</code></td>
-                  <td>AURKNIX-RK3566 (<code>Specific</code>)</td>
-                </tr>
-                <tr>
-                  <td><code>all</code></td>
-                  <td>every chipset above, one after the other</td>
-                  <td>all four installer images</td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 id="requirements">Requirements</h2>
           <p>
-            The old per-console targets (<code>rg34xxsp</code>,
-            <code>rg35xxh</code>, <code>rg35xxsp</code>) are gone:
-            <code>build.sh</code> stops with a message that names
-            <code>H700_DDR4</code> and <code>H700_DDR3</code>. A plain
-            <code>h700</code> is refused too, because the RAM type has to be
-            chosen. The U-Boot on an H700 card only starts consoles with the
-            RAM type it was built for. A black screen with nothing written to
-            the card means the wrong one; build the other chipset (unsure?
-            try DDR4 first, then DDR3).
+            <code>curl</code>, <code>git</code>, <code>make</code>,
+            <code>python3</code>, <code>gzip</code> and Buildroot's host
+            requirements, plus internet access. No root is needed. On
+            Debian or Ubuntu:
           </p>
+<pre><code>sudo apt install build-essential patch perl rsync wget cpio unzip bc file xz-utils squashfs-tools</code></pre>
+          <h2 id="build">Build</h2>
+<pre><code>./build.sh                                  # TrimUI Smart Pro (default)
+DEVICE=trimui-smart-pro-s ./build.sh        # TrimUI Smart Pro S
+DEVICE=anbernic-rg35xx-h ./build.sh         # Anbernic RG35XX H
+make test                                   # host tests, no hardware</code></pre>
+          <p>The result is <code>out/RG OS-&lt;device&gt;.img.gz</code>.</p>
+          <h2 id="what-is-ours">What comes from where</h2>
+          <div class="tw"><table><thead><tr><th>Part</th><th>Source</th></tr></thead><tbody><tr><td>boot0, boot_package (U-Boot, device tree) and the partition table</td><td>Knulli image, copied unchanged</td></tr><tr><td><code>boot.img</code> kernel and DTB</td><td>Knulli image; RG OS replaces the ramdisk and the kernel command line</td></tr><tr><td>U-Boot environment</td><td>Knulli (<code>BOOT_FS=raw</code>, default) or patched to <code>fatload</code> (<code>BOOT_FS=fat</code>)</td></tr><tr><td><code>/init</code> and the launcher</td><td>Built by Buildroot (static aarch64), packed as the ramdisk</td></tr><tr><td>RetroArch, the 11 core packages and the glibc runtime</td><td>Built by Buildroot, stored raw as the payload</td></tr><tr><td>Knulli's own ramdisk and root file system</td><td>Never used or written</td></tr></tbody></table></div>
+          <h2 id="env">Environment variables</h2>
+          <div class="tw"><table><thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>DEVICE</code></td><td><code>trimui-smart-pro</code></td><td>Target: <code>trimui-smart-pro</code>, <code>trimui-smart-pro-s</code>, <code>anbernic-rg35xx-h</code></td></tr><tr><td><code>KNULLI_TAG</code></td><td><code>20260511</code></td><td>Knulli release to take boot files from</td></tr><tr><td><code>KNULLI_CODENAME</code></td><td><code>scarab</code></td><td>Knulli codename in the asset name</td></tr><tr><td><code>KNULLI_SOC</code></td><td>auto</td><td>SoC in the asset name (<code>a133</code>, <code>t527</code>, <code>h700</code>)</td></tr><tr><td><code>KNULLI_IMG_URL</code></td><td>built from the above</td><td>Full URL of a Knulli <code>.img.gz</code> (overrides them)</td></tr><tr><td><code>BOOT_FS</code></td><td><code>raw</code></td><td><code>raw</code> bare boot image, or <code>fat</code> FAT32 with <code>BOOT.IMG</code> and a patched U-Boot env</td></tr><tr><td><code>BOOT_MMC</code></td><td><code>0</code></td><td>U-Boot MMC device number (used with <code>BOOT_FS=fat</code>)</td></tr><tr><td><code>BUILDROOT_VERSION</code></td><td><code>2025.02</code></td><td>Buildroot release for the userland</td></tr><tr><td><code>BUILDROOT_SHA256</code></td><td>unset</td><td>Checked against the Buildroot tarball when set</td></tr><tr><td><code>BR2_DL_DIR</code></td><td><code>$WORK/dl</code></td><td>Buildroot download cache</td></tr><tr><td><code>KMODS_DIR</code></td><td>unset</td><td>Kernel modules to add to the ramdisk; make one with <code>tools/grab_kmods.sh</code></td></tr><tr><td><code>CMDLINE</code></td><td>Knulli's</td><td>Kernel command line additions</td></tr><tr><td><code>WORK</code> / <code>OUT</code></td><td><code>./work</code> / <code>./out</code></td><td>Build and output directories</td></tr></tbody></table></div>
+          <h2 id="cores">Pinned sources</h2>
           <p>
-            <strong>No image ships a <code>dtb.img</code>.</strong> Every
-            installer image keeps the stock device trees on the boot partition and its
-            <code>extlinux.conf</code> loads <code>/dtb.img</code>. After
-            flashing, copy the <code>.dtb</code> of your console to the root
-            of the boot partition (the <code>RGOS</code> drive) and rename the
-            copy to <code>dtb.img</code>. The device tree also tells RG OS
-            which console it runs on:
+            RetroArch is built from a pinned commit (<code>RA_REF</code>). Each
+            core has its own <code>*_REF</code> (default <code>master</code>):
+            <code>FCEUMM_REF</code>, <code>STELLA_REF</code>, <code>A5200_REF</code>,
+            <code>PROSYSTEM_REF</code>, <code>GAMBATTE_REF</code>, <code>MGBA_REF</code>,
+            <code>GENESIS_PLUS_GX_REF</code>, <code>CPS1_REF</code>,
+            <code>CPS2_REF</code>, <code>CPS3_REF</code> and <code>FBNEO_REF</code>.
           </p>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr><th>Console</th><th>Device tree to copy</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>RG34XXSP</td>
-                  <td><code>device_trees/sun50i-h700-anbernic-rg34xx-sp.dtb</code> (or <code>...-v2-panel.dtb</code>)</td>
-                </tr>
-                <tr>
-                  <td>RG35XX H</td>
-                  <td><code>device_trees/sun50i-h700-anbernic-rg35xx-h.dtb</code> (or <code>...-rev6-panel.dtb</code>)</td>
-                </tr>
-                <tr>
-                  <td>RG35XX SP</td>
-                  <td><code>device_trees/sun50i-h700-anbernic-rg35xx-sp.dtb</code> (or <code>...-rev6-panel.dtb</code>)</td>
-                </tr>
-                <tr>
-                  <td>RG Rotate</td>
-                  <td><code>device_trees/ums512-rg-rotate.dtb</code></td>
-                </tr>
-                <tr>
-                  <td>MiniLoong Pocket 1</td>
-                  <td><code>miniloong.dtb</code> (the build only reads <code>MINILOONG_DTB</code> for the hint it writes)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 id="cmdline">Kernel command line</h2>
+<pre><code>CMDLINE="console=ttyS0,115200 console=tty0 loglevel=4 panic=0 rdinit=/init rgos.tz=AST4ADT,M3.2.0,M11.1.0" ./build.sh</code></pre>
           <p>
-            The panel revision of an H700 console is therefore chosen on the
-            card, not at build time: if the screen stays black or shows
-            garbage, copy the <code>-panel</code> variant as
-            <code>dtb.img</code> instead. A tree of another console boots RG
-            OS as an RG35XX H. To force a console, put its id
-            (<code>rg34xxsp</code>, <code>rg35xxh</code>,
-            <code>rg35xxsp</code>, <code>rg-rotate</code> or
-            <code>miniloong</code>) in a file named
-            <code>rgos-device.txt</code> at the root of the boot partition.
-            The card also gets a <code>rgos-image-info.txt</code> (chipset,
-            base image, RAM type, build time) and a short README for the
-            device tree step: <code>device_trees/README.txt</code> for the
-            H700, <code>dtb-README.txt</code> for the RG Rotate and the
-            MiniLoong.
+            <code>CMDLINE</code> is merged with Knulli's unless
+            <code>CMDLINE_MERGE=0</code>. The <code>rgos.*</code> flags are
+            listed on the <a href="trimui-smart-pro.html">Smart Pro</a> and
+            <a href="trimui-smart-pro-s.html">Smart Pro S</a> pages.
           </p>
-          <h3 id="modes">Modes</h3>
-          <ul>
-            <li>
-              <code>installer</code> (default): first-boot installer image,
-              <code>out/&lt;chipset&gt;-rgos-installer.img</code>. PortMaster,
-              every libretro core (the Debian ones, the ones built from
-              source and any prebuilt ones from <code>cores/</code>) and the
-              optional <code>extras/</code> folder leave <code>SYSTEM</code>
-              and travel as a payload on the boot partition
-              (<code>rgos-payload/</code>). On its first boot the device
-              partitions the card and installs the payload (<a
-                href="installer.html"
-                >First-boot installer</a
-              >).
-            </li>
-            <li>
-              <code>update</code>: offline update tar,
-              <code>out/rgos-update-&lt;chipset&gt;-&lt;id&gt;.tar</code>
-              (<a href="updates.html">Offline updates</a>).
-            </li>
-            <li>
-              <code>update-img</code>: deletes the cached stock ROCKNIX image
-              and downloads it again, and builds nothing.
-              <code>sudo ./build.sh update-img [chipset]</code> (chipset
-              defaults to <code>all</code>) or
-              <code>./build.sh &lt;chipset&gt; update-img</code>.
-            </li>
-          </ul>
+          <h2 id="tests">Tests</h2>
           <p>
-            The old plain <code>image</code> mode (a ready-to-use card image
-            without the first-boot step) was removed:
-            <code>./build.sh &lt;chipset&gt; image</code> stops with a message
-            that points to <code>installer</code> and <code>update</code>.
+            <code>make test</code> runs <code>projects/RGOS/tests/run.sh</code>:
+            device-profile tests for all three devices (command-line parsing,
+            port mapping, GPIO list parsing, display geometry, baud fallback,
+            clock), the input self-test, the launcher quit effect, the
+            favorites and history storage and the RetroArch video driver. Run
+            <code>python3 projects/RGOS/tests/test_knulli_tool.py</code>
+            separately for the Knulli fetch and assemble tool. They check
+            logic, not hardware values.
           </p>
-          <p>
-            The stock ROCKNIX image is cached in
-            <code>work/&lt;chipset&gt;/</code> and is not downloaded again on
-            later builds. Changing <code>ROCKNIX_URL</code> or
-            <code>ROCKNIX_H700_VERSION</code> selects a different cached file
-            by name, so that one is downloaded the first time. The base image
-            is the stock <code>.img.gz</code> from
-            ROCKNIX (H700), a ROCKNIX-T618 beta build by beebono (RG Rotate;
-            a fixed URL, so use <code>ROCKNIX_URL</code> to change it) or
-            AURKNIX (RK3566, from AveyondFly's
-            <code>distribution_rocknix</code> releases).
-          </p>
-          <h2 id="host-requirements">Host requirements</h2>
-          <p>
-            Root (or <code>sudo</code>), and: <code>debootstrap</code>,
-            <code>losetup</code>,
-            <code>mksquashfs</code>/<code>unsquashfs</code>, <code>wget</code>,
-            <code>git</code> (core sources),
-            <code>gunzip</code>, <code>md5sum</code>, <code>python3</code>,
-            <code>readelf</code>, <code>sfdisk</code>, <code>truncate</code>,
-            plus <code>sgdisk</code> for the RG Rotate installer,
-            <code>mkfs.vfat</code> and <code>blkid</code> for installer
-            builds (shrinking the image; part of
-            <code>dosfstools</code> / <code>util-linux</code>) and
-            <code>qemu-aarch64-static</code> when the host is not arm64. On
-            Debian/Ubuntu:
-            <code
-              >apt install debootstrap qemu-user-static binfmt-support
-              squashfs-tools wget gdisk dosfstools</code
-            >. Plan for tens of GB of disk and a long run (<a
-              href="build-workflow.html"
-              >Build RGOS in GitHub Actions</a
-            >).
-          </p>
-          <h2 id="environment-variables">Environment variables</h2>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>Variable</th>
-                  <th>Default</th>
-                  <th>Meaning</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>MINILOONG_DTB</code></td>
-                  <td><code>miniloong</code></td>
-                  <td>Name (without <code>.dtb</code>) of the MiniLoong device tree shown in <code>dtb-README.txt</code>; you still copy it to <code>dtb.img</code> yourself</td>
-                </tr>
-                <tr>
-                  <td><code>ROCKNIX_RK3566_VERSION</code></td>
-                  <td><code>20260809</code></td>
-                  <td>AURKNIX release tag for the MiniLoong Pocket 1 base image</td>
-                </tr>
-                <tr>
-                  <td><code>ROCKNIX_H700_VERSION</code></td>
-                  <td><code>20261001</code></td>
-                  <td>ROCKNIX release tag for the H700 base image</td>
-                </tr>
-                <tr>
-                  <td><code>ROCKNIX_URL</code></td>
-                  <td>per device</td>
-                  <td>
-                    Full URL of the stock <code>.img.gz</code>; not with <code>all</code>, because every chipset has its own base image
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>DEBIAN_SUITE</code>, <code>DEBIAN_MIRROR</code></td>
-                  <td><code>trixie</code>, deb.debian.org</td>
-                  <td>Root filesystem source</td>
-                </tr>
-                <tr>
-                  <td><code>EXTRA_PKGS</code></td>
-                  <td>empty</td>
-                  <td>Extra Debian packages, space separated</td>
-                </tr>
-                <tr>
-                  <td>
-                    <code>PSX_REPO</code>, <code>GENESIS_REPO</code>,
-                    <code>NGP_SRC</code>
-                  </td>
-                  <td>libretro upstreams</td>
-                  <td>Sources of the cores built from source (<code>NGP_SRC</code> is a tarball URL); the version is chosen with <code>&lt;CORE&gt;_REF</code> in <code>cores.conf</code> (<a href="#core-versions">Core versions</a>)</td>
-                </tr>
-                <tr>
-                  <td>
-                    <code>STELLA_REPO</code>, <code>ATARI800_REPO</code>,
-                    <code>PROSYSTEM_REPO</code>
-                  </td>
-                  <td>libretro upstreams</td>
-                  <td>
-                    Sources of the Atari 2600 (<code>stella2014</code>), 5200
-                    (<code>atari800</code>) and 7800 (<code>prosystem</code>)
-                    cores; <code>none</code> skips that core
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>PICO8_REPO</code>, <code>PICO8_ALT_REPO</code></td>
-                  <td>fake-08, retro8 upstreams</td>
-                  <td>
-                    Sources of the PICO-8 cores <code>fake08</code> (default)
-                    and <code>retro8</code>; <code>none</code> skips that core,
-                    both <code>none</code> skips PICO-8.
-                    <code>PICO8_MAKE_DIR</code> /
-                    <code>PICO8_MAKE_ARGS</code> change how fake-08 is built,
-                    <code>PICO8_REQUIRED=1</code> stops the build when neither
-                    core builds
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>GC_REPO</code></td>
-                  <td>libretro/dolphin</td>
-                  <td>
-                    RG Rotate and H700 builds; <code>none</code> skips GameCube (<a
-                      href="systems.html#nintendo-gamecube"
-                      >Nintendo GameCube</a
-                    >)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>DC_REPO</code>, <code>DC_MAKE_ARGS</code>, <code>DC_BUILD</code></td>
-                  <td>Flycast upstream, <code>platform=unix FORCE_GLES=1</code>, automatic</td>
-                  <td>Flycast source (<code>none</code> skips it), make arguments, and <code>make</code> or <code>cmake</code> to force one build system</td>
-                </tr>
-                <tr>
-                  <td><code>DC_OPT</code></td>
-                  <td><code>-O3 -mtune=cortex-a55 -fno-plt -fomit-frame-pointer</code></td>
-                  <td>Compiler flags for every Flycast build (libretro and standalone)</td>
-                </tr>
-                <tr>
-                  <td><code>DC_STANDALONE</code></td>
-                  <td><code>1</code></td>
-                  <td><code>0</code> skips the standalone Flycast (OpenGL ES build, installed as <code>/usr/local/bin/flycast</code>); only the libretro Flycast is then offered for Dreamcast</td>
-                </tr>
-                <tr>
-                  <td><code>DC_SA_CMAKE_ARGS</code></td>
-                  <td>empty</td>
-                  <td>Extra CMake arguments for the standalone Flycast</td>
-                </tr>
-                <tr>
-                  <td><code>DC_REQUIRED</code>, <code>DC_SA_REQUIRED</code></td>
-                  <td>unset</td>
-                  <td><code>1</code> stops the build when the libretro / standalone Flycast fails to build, instead of producing an image without it</td>
-                </tr>
-                <tr>
-                  <td><code>SATURN_BRANCH</code></td>
-                  <td><code>yabasanshiro</code></td>
-                  <td>Branch of the YabaSanshiro source</td>
-                </tr>
-                <tr>
-                  <td><code>SATURN_REPO</code>, <code>SATURN_MAKE_DIR</code>, <code>SATURN_MAKE_ARGS</code>, <code>SATURN_REQUIRED</code></td>
-                  <td>libretro/yabause, <code>yabause/src/libretro</code>, <code>platform=unix</code></td>
-                  <td>Source, Makefile folder and make arguments of the Saturn core; <code>SATURN_REPO=none</code> skips it, <code>SATURN_REQUIRED=1</code> stops the build if it fails</td>
-                </tr>
-                <tr>
-                  <td><code>MAME2003_REPO</code></td>
-                  <td>libretro/mame2003-plus-libretro</td>
-                  <td><code>none</code> skips MAME 2003-Plus</td>
-                </tr>
-                <tr>
-                  <td><code>MAME_REPO</code>, <code>MAME_MAKE_ARGS</code></td>
-                  <td>libretro/mame, <code>SUBTARGET=mame PTR64=1 NOWERROR=1</code></td>
-                  <td><code>build-cores.sh</code> only; full MAME is huge and is built only when named</td>
-                </tr>
-                <tr>
-                  <td><code>PORTMASTER</code></td>
-                  <td><code>1</code></td>
-                  <td><code>0</code> leaves PortMaster out</td>
-                </tr>
-                <tr>
-                  <td>
-                    <code>PORTMASTER_URL</code>, <code>PORTMASTER_ZIP</code>
-                  </td>
-                  <td>latest release / none</td>
-                  <td>Where to get PortMaster; a local zip builds offline</td>
-                </tr>
-                <tr>
-                  <td><code>N64_REPO</code>, <code>N64_MAKE_ARGS</code>, <code>N64_REQUIRED</code></td>
-                  <td>libretro/mupen64plus-libretro-nx</td>
-                  <td>Nintendo 64 core source and make arguments (aarch64 gets the ARM64 dynarec automatically); <code>none</code> skips it, <code>N64_REQUIRED=1</code> stops the build if it fails</td>
-                </tr>
-                <tr>
-                  <td><code>COMPACT_IMAGE</code></td>
-                  <td><code>1</code></td>
-                  <td><code>0</code> keeps the stock ~2.2&nbsp;GB ROCKNIX layout; otherwise installer builds are shrunk to what RG&nbsp;OS needs</td>
-                </tr>
-                <tr>
-                  <td><code>BOOT_HEADROOM_MB</code></td>
-                  <td><code>auto</code></td>
-                  <td>Free space left on the FAT boot partition of a shrunk installer image: <code>auto</code> is the size of <code>SYSTEM</code> plus 64&nbsp;MiB so the next update fits next to the old <code>SYSTEM</code>; or a whole number of MiB</td>
-                </tr>
-                <tr>
-                  <td><code>RGOS_WIPE_ROMS</code></td>
-                  <td><code>1</code></td>
-                  <td><code>0</code> turns off the ROMS wipe on the first boot after a flash (<a href="getting-started.html">Getting started</a>)</td>
-                </tr>
-                <tr>
-                  <td><code>PRUNE_ROCKNIX</code></td>
-                  <td><code>1</code></td>
-                  <td><code>0</code> keeps the unused stock ROCKNIX files (other device trees, desktop/server firmware)</td>
-                </tr>
-                <tr>
-                  <td><code>FIRMWARE_KEEP</code>, <code>PRUNE_BOOT_EXTRA</code></td>
-                  <td>empty</td>
-                  <td>Firmware names to keep that are removed by default (e.g. <code>"amdgpu"</code>); extra root files of the boot partition to delete</td>
-                </tr>
-                <tr>
-                  <td><code>RGOS_INITRD</code></td>
-                  <td><code>1</code></td>
-                  <td>
-                    <code>0</code> keeps ROCKNIX's own init (<a
-                      href="troubleshooting.html"
-                      >Troubleshooting</a
-                    >)
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>CORES_CONF</code></td>
-                  <td><code>cores.conf</code></td>
-                  <td>Alternative core-versions file (<a href="#core-versions">Core versions</a>)</td>
-                </tr>
-                <tr>
-                  <td><code>UPDATE_ID</code></td>
-                  <td>timestamp</td>
-                  <td>Build id of an update tar</td>
-                </tr>
-                <tr>
-                  <td><code>UPDATE_EXTLINUX</code></td>
-                  <td><code>0</code></td>
-                  <td>
-                    <code>1</code> includes <code>extlinux.conf</code> in an
-                    update tar (<a href="updates.html">Offline updates</a>).
-                    Update tars never carry the H700 <code>dtb.img</code>:
-                    the one you copied stays
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Pass variables through sudo with <code>sudo -E</code>, for example
-            <code>GC_REPO=none sudo -E ./build.sh H700_DDR4</code>.
-          </p>
-          <h2 id="image-size">Image size</h2>
-          <p>
-            The stock ROCKNIX image is a fixed ~2.2&nbsp;GB however little is
-            on it. Installer builds shrink the result (update tars are not
-            disk images, so they are not affected): unused
-            stock files are dropped (<code>PRUNE_ROCKNIX</code>) and the card
-            is laid out again with a FAT boot partition just big enough for
-            its content plus <code>BOOT_HEADROOM_MB</code>
-            (<code>COMPACT_IMAGE</code>). Whatever sits before partition 1
-            (U-Boot, SPL, partition table area) is copied unchanged and the
-            later partitions are moved down. The ROMS partition is not part of
-            the image: it is created on first boot in the free space, so a
-            smaller image only means a smaller download and a faster write.
-            Update tars are staged next to the old <code>SYSTEM</code>, so the
-            default <code>BOOT_HEADROOM_MB=auto</code> leaves room for one
-            (the size of <code>SYSTEM</code> plus 64&nbsp;MiB). Set a number
-            to choose the headroom yourself; reflashing needs none.
-          </p>
-          <h2 id="prebuilt-cores">Prebuilt cores</h2>
-          <p>
-            Any aarch64 <code>*_libretro.so</code> placed in
-            <code>cores/</code> is copied into the build (and, for an
-            installer image, ends up in the payload with the other cores);
-            a core you put there wins over one with the same name that the
-            build would otherwise provide.
-            <code>dolphin_libretro.so</code>, Dolphin's <code>Sys</code> data and
-            its runtime libraries are removed again for the MiniLoong build
-            (the only one without GameCube). The RG Rotate and both H700 chipsets keep them.
-          </p>
-          <h3 id="build-cores">Building the cores: build-cores.sh</h3>
-          <p>
-            <code>sudo ./build-cores.sh</code> compiles the pre-installed
-            emulator cores once, in an arm64 Debian builder, and keeps them in
-            <code>work/cores/</code>. <code>build.sh</code> then uses them
-            instead of compiling. The core names are <code>ngp</code>,
-            <code>genesis</code>, <code>stella2014</code>,
-            <code>atari800</code>, <code>prosystem</code>,
-            <code>mame2003_plus</code>, <code>psx</code>,
-            <code>flycast</code>, <code>flycast-standalone</code>,
-            <code>n64</code>, <code>saturn</code>, <code>fake08</code>,
-            <code>retro8</code> and <code>dolphin</code> (plus
-            <code>mame</code>, which is only built when named). Aliases such
-            as <code>dc</code>, <code>gc</code>, <code>pico8</code> and
-            <code>atari</code> (the three Atari cores) also work; see
-            <code>--help</code>.
-          </p>
-          <pre><code>sudo ./build-cores.sh                  # every core
-sudo ./build-cores.sh flycast          # one core (several allowed: n64 psx)
-sudo ./build-cores.sh --force psx      # rebuild even if nothing changed
-sudo ./build-cores.sh --list           # list the core names
-sudo ./build-cores.sh --clean          # wipe work/cores, cores-src and cores-logs</code></pre>
-          <p>
-            <strong>Updates only.</strong> Before building a core, the script
-            checks upstream and skips the core when it is already up to date.
-            It compares the latest upstream commit, or the commit your
-            <code>cores.conf</code> pins (a hash of the source tarball for
-            <code>ngp</code>) and the build settings against a
-            stamp saved in <code>work/cores/.stamps/&lt;core&gt;</code> after
-            the last successful build. A core is rebuilt when:
-          </p>
-          <ul>
-            <li>upstream has a new commit,</li>
-            <li>
-              its output is missing from <code>work/cores/</code>, or
-            </li>
-            <li>
-              its pinned version in <code>cores.conf</code> changed, or its build settings changed: the repository URL, the make/cmake arguments (for example <code>N64_MAKE_ARGS</code>), the Flycast compiler flags (<code>DC_OPT</code>), or <code>DEBIAN_SUITE</code>.
-            </li>
-          </ul>
-          <p>
-            Otherwise it prints <code>up to date, not rebuilding</code> and
-            moves on. <code>--force</code> (or <code>FORCE=1</code>) rebuilds
-            regardless. If upstream cannot be reached, an existing build is
-            kept with a warning. What was built (core, repository, ref, commit) is written to
-            <code>work/cores/cores-built.txt</code>. A failed build removes its stamp, so it is
-            retried on the next run. Only the main repository is checked, not
-            its submodules, so use <code>--force</code> when a change is only
-            in a submodule. Cores built before the stamps existed are rebuilt
-            once on the first run. The final line lists which cores were built
-            and which were skipped.
-          </p>
-          <h2 id="core-versions">Core versions: cores.conf</h2>
-          <p>
-            By default every core built from source follows the latest commit
-            of its upstream repository, so two builds on different days can
-            contain different cores. <code>cores.conf</code> in the repository
-            root pins them:
-          </p>
-          <pre><code>N64_REF=            # Nintendo 64  (libretro/mupen64plus-libretro-nx)
-PSX_REF=            # PlayStation  (libretro/pcsx_rearmed)
-DC_REF=             # Dreamcast    (flyinghead/flycast; libretro and standalone share it)
-...</code></pre>
-          <ul>
-            <li>
-              A value is a release tag, a branch or a full or short commit
-              hash. Empty (the default) means the latest source of the default
-              branch. For Saturn, empty means the latest of the
-              <code>yabasanshiro</code> branch.
-            </li>
-            <li>
-              A pinned version that does not exist stops the build with an
-              error; it never falls back to the latest source.
-            </li>
-            <li>
-              An environment variable of the same name overrides the file for
-              one build, even when it is empty:
-              <code>sudo N64_REF=v1.0 ./build.sh H700_DDR4</code>.
-            </li>
-            <li>
-              Unknown names and values with odd characters are ignored with a
-              warning. <code>CORES_CONF=&lt;file&gt;</code> points the build at
-              another file.
-            </li>
-            <li>
-              The settings are <code>NGP_REF</code>, <code>GENESIS_REF</code>,
-              <code>PSX_REF</code>, <code>GC_REF</code>, <code>DC_REF</code>,
-              <code>N64_REF</code>, <code>SATURN_REF</code>,
-              <code>PICO8_REF</code>, <code>PICO8_ALT_REF</code>,
-              <code>STELLA_REF</code>, <code>ATARI800_REF</code>,
-              <code>PROSYSTEM_REF</code>, <code>MAME2003_REF</code> and
-              <code>MAME_REF</code>. Cores that come from Debian packages
-              (RetroArch, Gambatte, mGBA, Snes9x, Nestopia, WonderSwan) follow
-              <code>DEBIAN_SUITE</code> instead.
-            </li>
-          </ul>
-          <p>
-            Most libretro cores have no release tags, so
-            <code>tools/pin-cores.py</code> fills the file with the commit each
-            repository is at now (needs git and network):
-          </p>
-          <pre><code>python3 tools/pin-cores.py                   # fill every empty setting
-python3 tools/pin-cores.py N64_REF PSX_REF   # only these
-python3 tools/pin-cores.py --all             # re-pin everything to what upstream is at now
-python3 tools/pin-cores.py --unpin           # clear them again
-python3 tools/pin-cores.py --dry-run         # print what would change
-python3 tools/pin-cores.py --conf PATH       # edit another file than cores.conf</code></pre>
-          <p>
-            What was really built is printed during the build (<code>Core
-            versions (cores.conf)</code>) and written into the image as
-            <code>/etc/rgos/cores-built.txt</code> (core, repository, ref,
-            commit). The same file is copied into the image as
-            <code>/etc/rgos/cores.conf</code>, so the on-device
-            <a href="core-installer.html">Core Installer</a> installs the
-            versions pinned there. Commit a pinned <code>cores.conf</code>
-            when you want GitHub Actions builds to be reproducible.
-          </p>
-          <h2 id="bundled-content">Bundled content</h2>
-          <ul>
-            <li>
-              <code>music/</code>: launcher music baked into the image (<a
-                href="launchers-and-themes.html"
-                >Launchers, themes, splash and music</a
-              >).
-            </li>
-            <li>
-              <code>bootlogo/</code> and <code>splash/</code>: the U-Boot
-              boot logo and the startup splash (video and sound), one set per
-              device. <code>bootlogo.bmp</code> is the same for the whole
-              chipset (the H700 uses the 640x480 one).
-            </li>
-            <li>
-              <code>audio/</code>: <code>init.txt</code>, extra mixer
-              commands applied at boot.
-            </li>
-            <li>
-              <code>spl-flasher/</code>: the RG Rotate SPL tools (<a
-                href="rg-rotate-spl.html"
-                >RG Rotate: flashing the SPL</a
-              >).
-            </li>
-            <li>
-              <code>config/</code>: RetroArch configs, one per device family,
-              and the RG OS gamepad autoconfig.
-            </li>
-            <li>
-              <code>rgos/</code>: the launcher, input hub, session scripts and
-              tools.
-            </li>
-            <li>
-              <code>initramfs/</code>: the RG OS initramfs and extlinux patcher.
-            </li>
-            <li>
-              <code>tools/</code>: build helpers (<code>mkupdate.py</code>,
-              <code>mkpayload.py</code>, <code>compact-image.py</code>,
-              <code>pin-cores.py</code>, <code>cores-lib.sh</code>,
-              <code>bmp2fb.py</code>, boot logo and splash renderers).
-            </li>
-            <li>
-              <code>tests/</code>: the unit tests (<code>python3 -m unittest
-              discover -s tests -t .</code>; no device or root needed).
-            </li>
-            <li>
-              <code>extras/</code> (optional): files that an installer image
-              unpacks into the root of the ROMS partition.
-            </li>
-          </ul>
         </article>
         <div class="pn">
-          <a href="rg-rotate-spl.html"
-            ><small>Previous</small>RG Rotate: flashing the SPL</a
-          ><a class="r" href="build-workflow.html"
-            ><small>Next</small>Build RGOS in GitHub Actions</a
-          >
+          <a href="faq.html"><small>Previous</small>FAQ</a>
+          <a class="r" href="build-workflow.html"><small>Next</small>Build RGOS in GitHub Actions</a>
         </div>
       </main>
     </div>
@@ -690,17 +123,15 @@ python3 tools/pin-cores.py --conf PATH       # edit another file than cores.conf
       <div class="sfi">
         <div class="sfb">
           <b>RG <i>OS</i></b>
-          <p>Open-source custom firmware for Anbernic handhelds.</p>
+          <p>Open-source Linux emulation distribution for retro handhelds.</p>
         </div>
         <div class="sfl">
-          <a href="index.html">Docs</a
-          ><a href="../index.html#download">Download</a
+          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
           ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
           ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
         </div>
         <p class="sfn">
-          RG OS is open source; see LICENSE and THIRD-PARTY-NOTICES in the
-          repository. RG OS does not provide games or BIOS files.
+          RG OS is open source. RG OS does not provide games or BIOS files.
         </p>
       </div>
     </footer>
