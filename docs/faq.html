@@ -48,6 +48,7 @@
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
+        <a href="cover-art.html">Cover art</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
@@ -67,7 +68,7 @@
             <strong>What is RG OS built on?</strong> Buildroot, with the Linux kernel, bootloader and device trees from <a href="https://knulli.org">Knulli</a>. RG OS does not ship its own kernel.
           </p>
           <p>
-            <strong>Which systems does it run?</strong> 14: NES, Atari 2600/5200/7800, Game Boy, Game Boy Color, Game Boy Advance, Game Gear, Master System, Genesis, Capcom CPS1/2/3 and FinalBurn Neo (<a href="systems.html">Supported systems</a>).
+            <strong>Which systems does it run?</strong> 26: NES, Atari 2600/5200/7800/Lynx, Game Boy, Game Boy Color, Game Boy Advance, Game Gear, Master System, Genesis, Super Nintendo, WonderSwan and WonderSwan Color, Capcom CPS1/2/3, FinalBurn Neo, MAME, MAME 2003-Plus, Neo Geo, Neo Geo Pocket and Pocket Color, PC Engine, PICO-8 and PlayStation (<a href="systems.html">Supported systems</a>).
           </p>
           <p>
             <strong>Where do my ROMs go?</strong> <code>roms/&lt;system&gt;/</code> on the SHARE partition (<a href="add-games.html">Add games</a>).
@@ -77,6 +78,15 @@
           </p>
           <p>
             <strong>A game starts then closes.</strong> Read <code>logs/retroarch.log</code> and <code>logs/rgos.log</code> on the SHARE partition. A missing BIOS is a common cause (<a href="bios.html">BIOS files</a>).
+          </p>
+          <p>
+            <strong>Can I add cover art?</strong> Yes. Put PNG, JPG, BMP, GIF or TGA images of any size in <code>boxart/&lt;system&gt;/</code> on the SHARE partition, named after the game (<a href="cover-art.html">Cover art</a>).
+          </p>
+          <p>
+            <strong>Does it download cover art or game info?</strong> No. RG OS never downloads or scrapes anything; you supply the images.
+          </p>
+          <p>
+            <strong>Which systems need a BIOS?</strong> Neo Geo needs <code>aes.zip</code> and <code>neogeo.zip</code>, and the Atari 5200 needs <code>5200.rom</code>. PlayStation, PC Engine CD and a few others work better with one or need one for some games (<a href="bios.html">BIOS files</a>).
           </p>
           <p>
             <strong>How do I exit a game?</strong> Press <strong>Select + Start</strong>, or open the <a href="in-game-menu.html">in-game menu</a> with <strong>Menu</strong> and choose Quit game.

@@ -48,6 +48,7 @@
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html" class="on" aria-current="page">BIOS files</a>
+        <a href="cover-art.html">Cover art</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
@@ -65,10 +66,20 @@
             partition. It is RetroArch's system directory, so the cores look
             for them there. RG OS does not provide BIOS files.
           </p>
-          <div class="tw"><table><thead><tr><th>System</th><th>File</th><th>Notes</th></tr></thead><tbody><tr><td>Atari 5200</td><td><code>5200.rom</code></td><td><strong>Required.</strong> The core will not run games without it</td></tr><tr><td>Atari 7800</td><td><code>7800 BIOS (U).rom</code></td><td>Optional; used if present</td></tr><tr><td>Game Boy</td><td><code>gb_bios.bin</code></td><td>Optional; used if present</td></tr><tr><td>Game Boy Color</td><td><code>gbc_bios.bin</code></td><td>Optional; used if present</td></tr><tr><td>Game Boy Advance</td><td><code>gba_bios.bin</code></td><td>Optional. mGBA runs without one, but a real BIOS improves compatibility for the few games that depend on it</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>System</th><th>File</th><th>Notes</th></tr></thead><tbody><tr><td>Atari 5200</td><td><code>5200.rom</code></td><td><strong>Required.</strong> The core will not run games without it</td></tr><tr><td>Atari 7800</td><td><code>7800 BIOS (U).rom</code></td><td>Optional; used if present</td></tr><tr><td>Atari Lynx</td><td><code>lynxboot.img</code></td><td>Optional; used if present</td></tr><tr><td>Game Boy</td><td><code>gb_bios.bin</code></td><td>Optional; used if present</td></tr><tr><td>Game Boy Color</td><td><code>gbc_bios.bin</code></td><td>Optional; used if present</td></tr><tr><td>Game Boy Advance</td><td><code>gba_bios.bin</code></td><td>Optional. mGBA runs without one, but a real BIOS improves compatibility for the few games that depend on it</td></tr><tr><td>Super Nintendo</td><td><code>BS-X.bin</code>, <code>STBIOS.bin</code></td><td>Optional; only for BS-X and Sufami Turbo games</td></tr><tr><td>Sega Genesis, Master System, Game Gear</td><td><code>bios_MD.bin</code>, <code>bios_E.sms</code>, <code>bios_U.sms</code>, <code>bios_J.sms</code>, <code>bios.gg</code></td><td>Optional; games run without them</td></tr><tr><td>Neo Geo</td><td><code>aes.zip</code>, <code>neogeo.zip</code></td><td><strong>Required.</strong> Keep them zipped and use a recent MAME version of each. <code>neocd.zip</code> and <code>neocdz.zip</code> are needed for Neo Geo CD images; <code>irrmaze.zip</code> is optional</td></tr><tr><td>PC Engine</td><td><code>syscard3.pce</code></td><td>Needed for CD games (<code>.cue</code>, <code>.ccd</code>, <code>.chd</code>); HuCards need none. <code>syscard1.pce</code>, <code>syscard2.pce</code> and <code>gexpress.pce</code> are optional</td></tr><tr><td>PlayStation</td><td><code>scph5500.bin</code>, <code>scph5501.bin</code>, <code>scph5502.bin</code></td><td>Optional but recommended (Japan, USA, Europe). Without one the core uses a built-in replacement that is less compatible</td></tr></tbody></table></div>
           <p>
-            File names must match exactly. The NES, Atari 2600, Sega systems
-            and the arcade cores need no BIOS file from this folder.
+            File names must match exactly. The NES, Atari 2600, WonderSwan,
+            Neo Geo Pocket and PICO-8 cores need no BIOS file, and neither do
+            CPS1, CPS2, CPS3 and MAME 2003-Plus.
+          </p>
+          <h2 id="arcade">Arcade BIOS and parent sets</h2>
+          <p>
+            Arcade games usually need more than the game zip: a parent set, a
+            BIOS zip such as <code>neogeo.zip</code> or <code>pgm.zip</code>, or
+            a device zip. Keep these next to the game in its
+            <code>roms/&lt;system&gt;/</code> folder, with the same ROM-set version
+            as the core. FinalBurn Neo also looks for its BIOS zips in
+            <code>bios/fbneo/</code>.
           </p>
           <h2 id="missing">A game starts and closes</h2>
           <p>
@@ -79,7 +90,7 @@
         </article>
         <div class="pn">
           <a href="systems.html"><small>Previous</small>Supported systems</a>
-          <a class="r" href="changelog.html"><small>Next</small>Changelog</a>
+          <a class="r" href="cover-art.html"><small>Next</small>Cover art</a>
         </div>
       </main>
     </div>

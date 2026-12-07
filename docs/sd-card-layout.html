@@ -48,6 +48,7 @@
         <h4>Systems and games</h4>
         <a href="systems.html">Supported systems</a>
         <a href="bios.html">BIOS files</a>
+        <a href="cover-art.html">Cover art</a>
         <h4>Help</h4>
         <a href="changelog.html">Changelog</a>
         <a href="troubleshooting.html">Troubleshooting</a>
@@ -78,7 +79,7 @@
             SHARE is mounted at <code>/share</code> on the handheld and shows
             up as an exFAT drive on a PC.
           </p>
-          <div class="tw"><table><thead><tr><th>Path on SHARE</th><th>Contents</th></tr></thead><tbody><tr><td><code>roms/&lt;system&gt;/</code></td><td>Your games, one folder per system</td></tr><tr><td><code>bios/</code></td><td>BIOS files, also RetroArch's system directory</td></tr><tr><td><code>saves/</code></td><td>Battery saves and memory cards</td></tr><tr><td><code>states/</code></td><td>Save states</td></tr><tr><td><code>screenshots/</code></td><td>RetroArch screenshots</td></tr><tr><td><code>config/rgos.cfg</code></td><td>Launcher settings: timezone, 12-hour clock, brightness, stick flips</td></tr><tr><td><code>config/favorites.txt</code></td><td>Your favorites, one <code>&lt;rom folder&gt;/&lt;file&gt;</code> per line</td></tr><tr><td><code>config/history.txt</code></td><td>The last 30 distinct games you started</td></tr><tr><td><code>logs/</code></td><td><code>rgos.log</code> and <code>retroarch.log</code>, rotated to <code>*.old</code> at 1 MiB</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>Path on SHARE</th><th>Contents</th></tr></thead><tbody><tr><td><code>roms/&lt;system&gt;/</code></td><td>Your games, one folder per system</td></tr><tr><td><code>boxart/&lt;system&gt;/</code></td><td>Optional cover art, one image per game (<a href="cover-art.html">Cover art</a>). Not created automatically</td></tr><tr><td><code>bios/</code></td><td>BIOS files, also RetroArch's system directory</td></tr><tr><td><code>saves/</code></td><td>Battery saves and memory cards</td></tr><tr><td><code>states/</code></td><td>Save states</td></tr><tr><td><code>screenshots/</code></td><td>RetroArch screenshots</td></tr><tr><td><code>config/rgos.cfg</code></td><td>Launcher settings: timezone, 12-hour clock, brightness, stick flips</td></tr><tr><td><code>config/favorites.txt</code></td><td>Your favorites, one <code>&lt;rom folder&gt;/&lt;file&gt;</code> per line</td></tr><tr><td><code>config/history.txt</code></td><td>The last 30 distinct games you started</td></tr><tr><td><code>logs/</code></td><td><code>rgos.log</code> and <code>retroarch.log</code>, rotated to <code>*.old</code> at 1 MiB</td></tr></tbody></table></div>
           <h2 id="reflash">Re-flashing keeps SHARE</h2>
           <p>
             If a valid exFAT volume of the right size is already on the card
