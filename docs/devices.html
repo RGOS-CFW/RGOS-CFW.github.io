@@ -38,7 +38,6 @@
         <h4>Devices</h4>
         <a href="rg35xxh.html">Anbernic RG35XX H</a>
         <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
         <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
@@ -62,25 +61,24 @@
         <article>
           <h1 id="supported-devices">Supported devices</h1>
           <p class="lead">
-            RG OS supports three handhelds. All three boot with the vendor
+            RG OS supports two handhelds. Both boot with the vendor
             kernel, bootloader and device tree taken from the matching
             <a href="https://knulli.org">Knulli</a> release; RG OS replaces the
             userland with its own.
           </p>
-          <div class="tw"><table><thead><tr><th>Device</th><th>SoC</th><th>Screen</th><th>Knulli boot source</th><th>Build id</th></tr></thead><tbody><tr><td><a href="rg35xxh.html">Anbernic RG35XX H</a></td><td>Allwinner H700 (Cortex-A53)</td><td>3.5 in, 640x480</td><td><code>h700 / rg35xx-h</code></td><td><code>anbernic-rg35xx-h</code></td></tr><tr><td><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></td><td>Allwinner A133 (TG5040)</td><td>Portrait panel, drawn rotated 90&deg;</td><td><code>a133 / trimui-smart-pro</code></td><td><code>trimui-smart-pro</code></td></tr><tr><td><a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a></td><td>Allwinner A523 / T527 (TG5050, Cortex-A55)</td><td>1280x720 class</td><td><code>t527 / trimui-smart-pro-s</code></td><td><code>trimui-smart-pro-s</code></td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>Device</th><th>SoC</th><th>Screen</th><th>Knulli boot source</th><th>Build id</th></tr></thead><tbody><tr><td><a href="rg35xxh.html">Anbernic RG35XX H</a></td><td>Allwinner H700 (Cortex-A53)</td><td>3.5 in, 640x480</td><td><code>h700 / rg35xx-h</code></td><td><code>anbernic-rg35xx-h</code></td></tr><tr><td><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></td><td>Allwinner A133 (TG5040)</td><td>Portrait panel, drawn rotated 90&deg;</td><td><code>a133 / trimui-smart-pro</code></td><td><code>trimui-smart-pro</code></td></tr></tbody></table></div>
           <h2 id="validation">Validation status</h2>
           <ul>
             <li><strong>TrimUI Smart Pro</strong> is the default and best-tested target. Input comes from two serial pad controllers.</li>
-            <li><strong>TrimUI Smart Pro S</strong> is a separate A523 target with its own Cortex-A55 build. It prefers the kernel's evdev gamepad and trusts the framebuffer geometry the kernel reports. It still needs boot-testing on a real unit.</li>
             <li><strong>Anbernic RG35XX H</strong> is an initial integration on the Knulli H700 kernel. It has not been boot-tested on a physical unit yet.</li>
           </ul>
           <blockquote>
             A successful build is not proof of hardware compatibility. Do not
-            flash an image for the RG35XX H or Smart Pro S to a card that
-            holds data you need to keep.
+            flash an image for the RG35XX H to a card that holds data you
+            need to keep.
           </blockquote>
           <h2 id="features">What works on each device</h2>
-          <div class="tw"><table><thead><tr><th></th><th>RG35XX H</th><th>Smart Pro</th><th>Smart Pro S</th></tr></thead><tbody><tr><td>Launcher and 26 systems</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Input</td><td>evdev gamepad</td><td>Serial pad MCUs</td><td>evdev (serial fallback)</td></tr><tr><td>Analog sticks</td><td>Via evdev</td><td>Both sticks</td><td>Via evdev</td></tr><tr><td>Battery indicator</td><td>If the board reports one</td><td>If the board reports one</td><td>If the board reports one</td></tr><tr><td>Boot log collector</td><td>No</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th></th><th>RG35XX H</th><th>Smart Pro</th></tr></thead><tbody><tr><td>Launcher and 26 systems</td><td>Yes</td><td>Yes</td></tr><tr><td>Input</td><td>evdev gamepad</td><td>Serial pad MCUs</td></tr><tr><td>Analog sticks</td><td>Via evdev</td><td>Both sticks</td></tr><tr><td>Battery indicator</td><td>If the board reports one</td><td>If the board reports one</td></tr><tr><td>Power-button sleep</td><td>If the kernel supports suspend</td><td>If the kernel supports suspend</td></tr></tbody></table></div>
           <p>
             Wi-Fi, Bluetooth, HDMI output and the second microSD slot of the
             RG35XX H are only available to the extent the Knulli kernel and
@@ -97,7 +95,6 @@
           <ul>
             <li><a href="rg35xxh.html">Anbernic RG35XX H</a></li>
             <li><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></li>
-            <li><a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a></li>
           </ul>
         </article>
         <div class="pn">

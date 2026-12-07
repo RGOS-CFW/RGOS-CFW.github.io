@@ -38,7 +38,6 @@
         <h4>Devices</h4>
         <a href="rg35xxh.html">Anbernic RG35XX H</a>
         <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
         <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
@@ -67,7 +66,7 @@
             The rest of the card is invisible plumbing.
           </p>
           <h2 id="partitions">Partitions</h2>
-          <div class="tw"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td><code>boot0 + boot_package</code></td><td>U-Boot and device tree, copied unchanged from Knulli</td></tr><tr><td><code>boot</code></td><td>Android boot image: vendor kernel and device tree with the RG OS ramdisk (<code>/init</code> and the launcher)</td></tr><tr><td><code>env</code></td><td>Knulli's U-Boot environment (or patched to <code>fatload</code> with <code>BOOT_FS=fat</code>)</td></tr><tr><td><code>boot-resource</code></td><td>Smart Pro and RG35XX H: holds the raw RetroArch and cores payload (shrunk to 64 MiB on the Smart Pro at first boot)</td></tr><tr><td><code>userdata</code></td><td>Smart Pro: shrunk to 64 MiB on first boot. Smart Pro S: holds the payload</td></tr><tr><td><code>SHARE</code></td><td>exFAT, takes all remaining space. Created on first boot</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td><code>boot0 + boot_package</code></td><td>U-Boot and device tree, copied unchanged from Knulli</td></tr><tr><td><code>boot</code></td><td>Android boot image: vendor kernel and device tree with the RG OS ramdisk (<code>/init</code> and the launcher)</td></tr><tr><td><code>env</code></td><td>Knulli's U-Boot environment (or patched to <code>fatload</code> with <code>BOOT_FS=fat</code>)</td></tr><tr><td><code>boot-resource</code></td><td>Holds the raw RetroArch and cores payload (shrunk to 64 MiB on the Smart Pro at first boot)</td></tr><tr><td><code>userdata</code></td><td>Smart Pro: shrunk to 64 MiB on first boot</td></tr><tr><td><code>SHARE</code></td><td>exFAT, takes all remaining space. Created on first boot</td></tr></tbody></table></div>
           <p>
             The first-boot job only runs on an SD card (never eMMC) whose
             partition table matches the expected Knulli layout. Anything else

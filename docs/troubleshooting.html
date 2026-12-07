@@ -38,7 +38,6 @@
         <h4>Devices</h4>
         <a href="rg35xxh.html">Anbernic RG35XX H</a>
         <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
         <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
@@ -71,9 +70,7 @@
           <p>
             The framebuffer never appeared. Check that you flashed the image
             for your exact device, then use the debug UART header (115200 8N1)
-            to see where boot stops. On the Smart Pro S the boot log
-            collector writes to the card; read it with
-            <code>tools/read_log.py</code>.
+            to see where boot stops.
           </p>
           <h3 id="wrong-image">Wrong image</h3>
           <p>
@@ -85,7 +82,7 @@
           <p>
             The card was not written with this image's partition table. The
             RetroArch payload is read from the <code>boot-resource</code>
-            partition (<code>userdata</code> on the Smart Pro S) by name.
+            partition by name.
             Re-flash the image.
           </p>
           <h2 id="share">SHARE problems</h2>
@@ -107,6 +104,12 @@
             powered; check <code>rgos.pwr</code>. If <code>RX</code> grows, the
             baud or frame format is wrong: valid frames start with
             <code>FF</code> and end with <code>FE</code>.
+          </p>
+          <h3 id="sleep">Sleep unavailable on this kernel</h3>
+          <p>
+            The power button asked the kernel to suspend and it refused. Sleep
+            depends on the Knulli kernel for your device. Quit your game and
+            use <strong>Power off</strong> from the home screen instead.
           </p>
           <h3 id="swapped">Left and right pad swapped</h3>
           <p>Face buttons move the cursor: add <code>rgos.padl=ttyS3 rgos.padr=ttyS4</code>.</p>

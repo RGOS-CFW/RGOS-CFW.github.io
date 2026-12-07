@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Logs and diagnostic files · RG OS Docs</title>
-    <meta name="description" content="Where RG OS writes launcher and RetroArch logs, how rotation works, and the Smart Pro S boot log." />
+    <meta name="description" content="Where RG OS writes launcher and RetroArch logs and how rotation works." />
     <link rel="stylesheet" href="style.css" />
     <script>
       try {
@@ -38,7 +38,6 @@
         <h4>Devices</h4>
         <a href="rg35xxh.html">Anbernic RG35XX H</a>
         <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
         <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
@@ -71,15 +70,6 @@
           <p>Each log is rotated to <code>*.old</code> at 1 MiB. After a failed start or crash the launcher syncs, so the logs reach the card.</p>
           <h2 id="ram">Before SHARE is mounted</h2>
           <p>The same events go to RAM only: <code>/tmp/launcher.log</code> and <code>/tmp/retroarch.log</code>.</p>
-          <h2 id="s-log">Smart Pro S boot log</h2>
-          <p>
-            The Smart Pro S records a bring-up log in a reserved area of the
-            card: kernel command line, framebuffer and DRM nodes, loaded
-            modules, process list, kernel log, first-boot SHARE output and
-            launcher progress. Read it on a PC with:
-          </p>
-<pre><code>python3 tools/read_log.py /dev/sdX            # Linux
-python3 tools/read_log.py \\.\PhysicalDrive2   # Windows, elevated terminal</code></pre>
           <h2 id="uart">Debug UART</h2>
           <p>
             Boot messages and launcher status are printed on the debug UART

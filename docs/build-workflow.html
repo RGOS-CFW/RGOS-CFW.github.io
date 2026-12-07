@@ -38,7 +38,6 @@
         <h4>Devices</h4>
         <a href="rg35xxh.html">Anbernic RG35XX H</a>
         <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <a href="trimui-smart-pro-s.html">TrimUI Smart Pro S</a>
         <h4>Using RG OS</h4>
         <a href="launcher.html">Launcher, favorites and history</a>
         <a href="controls.html">Controls and hotkeys</a>
@@ -62,24 +61,23 @@
         <article>
           <h1 id="build-rgos-in-github-actions">Build RGOS in GitHub Actions</h1>
           <p class="lead">
-            The repository ships four workflows under
+            The repository ships workflows under
             <code>.github/workflows/</code>. Run them from the
             <strong>Actions</strong> tab with <strong>Run workflow</strong>.
           </p>
-          <div class="tw"><table><thead><tr><th>Workflow</th><th>Purpose</th></tr></thead><tbody><tr><td>Build RGOS - TrimUI Smart Pro</td><td>Build one device and keep the image as a workflow artifact</td></tr><tr><td>Build RGOS - TrimUI Smart Pro S</td><td>Same, for the Smart Pro S</td></tr><tr><td>Build RGOS - Anbernic RG35XX H</td><td>Same, for the RG35XX H</td></tr><tr><td>RGOS - Build All Devices and Publish Release</td><td>Build all three and publish a GitHub Release</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>Workflow</th><th>Purpose</th></tr></thead><tbody><tr><td>Build RGOS - TrimUI Smart Pro</td><td>Build one device and keep the image as a workflow artifact</td></tr><tr><td>Build RGOS - Anbernic RG35XX H</td><td>Same, for the RG35XX H</td></tr><tr><td>RGOS - Build All Devices and Publish Release</td><td>Build the devices you select and publish a GitHub Release</td></tr></tbody></table></div>
           <h2 id="release">Publishing a release</h2>
           <p>
             <strong>RGOS - Build All Devices and Publish Release</strong>
-            builds every device in parallel, then publishes one GitHub Release
-            with all images, a <code>SHA256SUMS</code> file and generated
+            builds each selected device in parallel, then publishes one GitHub
+            Release with their images, a <code>SHA256SUMS</code> file and generated
             release notes. If any build fails, no release is published.
           </p>
-          <div class="tw"><table><thead><tr><th>Input</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>release_tag</code></td><td>today (UTC)</td><td>Release tag, <code>YYYYMMDD</code> or <code>YYYYMMDD-suffix</code></td></tr><tr><td><code>boot_fs</code></td><td><code>raw</code></td><td><code>raw</code> or <code>fat</code>, used for all devices</td></tr><tr><td><code>boot_mmc</code></td><td><code>0</code></td><td>U-Boot MMC device (with <code>fat</code>)</td></tr><tr><td><code>knulli_tag</code></td><td><code>20260511</code></td><td>Knulli release for the vendor boot files</td></tr><tr><td><code>knulli_codename</code></td><td><code>scarab</code></td><td>Knulli codename</td></tr><tr><td><code>buildroot_version</code></td><td><code>2025.02</code></td><td>Buildroot release</td></tr><tr><td><code>kmods</code></td><td><code>yes</code></td><td>Try to include Knulli kernel modules where supported</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>Input</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>device_anbernic_rg35xx_h</code>, <code>device_trimui_smart_pro</code></td><td>on</td><td>Tick the devices to build and include in the release</td></tr><tr><td><code>release_tag</code></td><td>today (UTC)</td><td>Release tag, <code>YYYYMMDD</code> or <code>YYYYMMDD-suffix</code></td></tr><tr><td><code>boot_fs</code></td><td><code>raw</code></td><td><code>raw</code> or <code>fat</code>, used for all devices</td></tr><tr><td><code>boot_mmc</code></td><td><code>0</code></td><td>U-Boot MMC device (with <code>fat</code>)</td></tr><tr><td><code>knulli_tag</code></td><td><code>20260511</code></td><td>Knulli release for the vendor boot files</td></tr><tr><td><code>knulli_codename</code></td><td><code>scarab</code></td><td>Knulli codename</td></tr><tr><td><code>buildroot_version</code></td><td><code>2025.02</code></td><td>Buildroot release</td></tr><tr><td><code>kmods</code></td><td><code>yes</code></td><td>Try to include Knulli kernel modules where supported</td></tr></tbody></table></div>
           <h2 id="assets">Release assets</h2>
           <ul>
             <li><code>RGOS-anbernic-rg35xx-h-&lt;tag&gt;.img.gz</code></li>
             <li><code>RGOS-trimui-smart-pro-&lt;tag&gt;.img.gz</code></li>
-            <li><code>RGOS-trimui-smart-pro-s-&lt;tag&gt;.img.gz</code></li>
             <li><code>SHA256SUMS</code></li>
           </ul>
           <p>
@@ -91,8 +89,8 @@
           </p>
           <h2 id="kmods">Kernel modules</h2>
           <p>
-            With <code>kmods</code> set to <code>yes</code>, the RG35XX H and
-            Smart Pro S jobs download the Knulli image and try to extract its
+            With <code>kmods</code> set to <code>yes</code>, the RG35XX H
+            job downloads the Knulli image and try to extract its
             kernel modules for the ramdisk. This step is allowed to fail; the
             image is still built. The Smart Pro does not use it.
           </p>

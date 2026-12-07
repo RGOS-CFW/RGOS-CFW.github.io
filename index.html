@@ -697,7 +697,8 @@
           <h3>Simple launcher</h3>
           <p>
             Games, Favorites, History, Settings, Restart and Power off, with a
-            clock and battery indicator.
+            clock and battery indicator. Pick a color scheme and arrange the
+            home buttons your way.
           </p>
         </div>
         <div class="card rv">
@@ -719,7 +720,7 @@
           <h3>In-game menu</h3>
           <p>
             Tap Menu to resume, restart or quit. Select + Start returns to the
-            launcher.
+            launcher, and the power button sleeps and wakes the device.
           </p>
         </div>
         <div class="card rv">
@@ -730,10 +731,10 @@
           </p>
         </div>
         <div class="card rv">
-          <h3>Three devices</h3>
+          <h3>Two devices</h3>
           <p>
-            Anbernic RG35XX H, TrimUI Smart Pro and TrimUI Smart Pro S, each
-            with its own image.
+            Anbernic RG35XX H and TrimUI Smart Pro, each with its own
+            image.
           </p>
         </div>
         <div class="card rv">
@@ -776,13 +777,6 @@
             <td><code>a133 / trimui-smart-pro</code></td>
             <td>Serial pad MCUs</td>
           </tr>
-          <tr>
-            <td><a href="docs/trimui-smart-pro-s.html">TrimUI Smart Pro S</a></td>
-            <td><code>trimui-smart-pro-s</code></td>
-            <td>Allwinner A523 (TG5050)</td>
-            <td><code>t527 / trimui-smart-pro-s</code></td>
-            <td>evdev (serial fallback)</td>
-          </tr>
         </table>
       </details>
       <blockquote class="rv">
@@ -792,8 +786,8 @@
         Each release has one image per device, named
         <code>RGOS-&lt;device&gt;-YYYYMMDD.img.gz</code>, plus a
         <code>SHA256SUMS</code> file. Decompress the image, write it to a card
-        and boot. The RG35XX H and Smart Pro S targets are early integrations
-        that still need validation on real units, so check
+        and boot. The RG35XX H target is an early integration that still needs
+        validation on a real unit, so check
         <a href="docs/devices.html">Supported devices</a> before you flash a
         card that holds data you need.
       </p>
@@ -858,15 +852,6 @@
           "Portrait panel",
           "Cortex-A53",
         ],
-        [
-          "TrimUI Smart Pro S",
-          "tsps",
-          "hori",
-          "#4a4a4a",
-          "Allwinner A523",
-          "1280x720",
-          "Cortex-A55",
-        ],
       ];
       const dp = (x, y) =>
           `<rect class="k" x="${x - 13}" y="${y - 4}" width="26" height="8" rx="2"/><rect class="k" x="${x - 4}" y="${y - 13}" width="8" height="26" rx="2"/>`,
@@ -904,17 +889,14 @@
       const DOC = {
         rg35xxh: "docs/rg35xxh.html",
         tsp: "docs/trimui-smart-pro.html",
-        tsps: "docs/trimui-smart-pro-s.html",
       };
       const TGT = {
         rg35xxh: "anbernic-rg35xx-h",
         tsp: "trimui-smart-pro",
-        tsps: "trimui-smart-pro-s",
       };
       const IMG = {
         rg35xxh: "assets/rg35xxh.png",
         tsp: "assets/trimui-smart-pro.png",
-        tsps: "assets/trimui-smart-pro-s.png",
       };
       window.ART = D.map((d) => art(d[2], d[3]));
       document.getElementById("dv").innerHTML = D.map(
