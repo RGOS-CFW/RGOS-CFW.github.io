@@ -6,7 +6,7 @@ Every page is a standalone HTML file that repeats the same sidebar, so a new pag
 |---|---|
 | Start here | getting-started, install-guide, add-games, devices, sd-card-layout |
 | Devices | rg35xxh, trimui-smart-pro |
-| Using RG OS | launcher, controls, in-game-menu, settings, updates |
+| Using RG OS | launcher, controls, in-game-menu, settings (incl. Connectivity and Core Installer), updates |
 | Systems and games | systems, bios, cover-art |
 | Help | changelog (generated), troubleshooting, logs, faq |
 | Building RG OS | building, build-workflow |

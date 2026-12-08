@@ -128,6 +128,22 @@
             <li>Arcade sets must match the core's ROM-set version, and the parent, BIOS or device zips they need must sit next to the game.</li>
             <li>A PlayStation, PC Engine CD or Neo Geo CD game that shows up several times (a <code>.cue</code> plus <code>.bin</code> files) should be started from its <code>.cue</code> file. A <code>.chd</code> avoids the duplicates. See <a href="add-games.html#disc-games">Disc games</a>.</li>
           </ul>
+          <h3 id="core-missing">Core not installed: use Core Installer</h3>
+          <p>
+            The game&rsquo;s core is not in <code>cores/</code>. Open
+            <strong>Cores</strong> on the home screen and install it (or
+            <strong>Install all</strong>). Without Wi-Fi, copy the core into
+            <code>cores/install/</code> first. See the
+            <a href="settings.html#core-installer">Core Installer</a>.
+          </p>
+          <h3 id="wifi">Wi-Fi will not connect or a download fails</h3>
+          <p>
+            Check <strong>Settings &gt; Connectivity</strong>. Read
+            <code>logs/wifi.log</code> if the driver did not start. A
+            <em>Certificate error</em> means the clock is wrong; a
+            <em>Not found on the server</em> means the mirror in
+            <code>config/cores.url</code> lacks that core.
+          </p>
           <h2 id="cover">Cover art</h2>
           <ul>
             <li><strong>No cover art:</strong> the image must be in <code>boxart/&lt;system&gt;/</code> and named after the game, with or without the game's own extension. Check the spelling, spaces and the system folder name.</li>

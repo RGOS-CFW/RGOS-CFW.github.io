@@ -65,7 +65,7 @@
             Games), the launcher writes two plain-text logs to
             <code>logs/</code> on SHARE, readable on a PC.
           </p>
-          <div class="tw"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>logs/rgos.log</code></td><td>Launcher events: every game start (system, ROM, core), why a start failed, and how each game ended (exit code, signal, or &ldquo;killed by the launcher&rdquo;) with how long it ran</td></tr><tr><td><code>logs/retroarch.log</code></td><td>Everything RetroArch and the core print (RetroArch runs with <code>--verbose</code>), one <code>===== retroarch start ... =====</code> section per start with a matching end line</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>logs/rgos.log</code></td><td>Launcher events: every game start (system, ROM, core), why a start failed, and how each game ended (exit code, signal, or &ldquo;killed by the launcher&rdquo;) with how long it ran</td></tr><tr><td><code>logs/retroarch.log</code></td><td>Everything RetroArch and the core print (RetroArch runs with <code>--verbose</code>), one <code>===== retroarch start ... =====</code> section per start with a matching end line</td></tr><tr><td><code>logs/wifi.log</code></td><td>Written when the Wi-Fi driver could not start: which stage failed, the loaded modules and the kernel messages</td></tr></tbody></table></div>
           <h2 id="rotation">Rotation</h2>
           <p>Each log is rotated to <code>*.old</code> at 1 MiB. After a failed start or crash the launcher syncs, so the logs reach the card.</p>
           <h2 id="ram">Before SHARE is mounted</h2>

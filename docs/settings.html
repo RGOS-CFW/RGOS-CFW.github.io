@@ -61,8 +61,9 @@
         <article>
           <h1 id="settings">Settings reference</h1>
           <p class="lead">
-            <strong>Settings</strong> has three pages, <strong>General</strong>,
-            <strong>Controller</strong> and <strong>Customizability</strong>. Changes apply immediately and are
+            <strong>Settings</strong> has four pages, <strong>General</strong>,
+            <strong>Controller</strong>, <strong>Customizability</strong> and
+            <strong>Connectivity</strong>. Changes apply immediately and are
             saved to <code>config/rgos.cfg</code> on the SHARE partition.
           </p>
           <h2 id="general">General</h2>
@@ -79,6 +80,36 @@
             Pressing <strong>B</strong> on a settings page returns to the home
             screen with the Settings button selected, wherever you moved it.
           </p>
+          <h2 id="connectivity">Connectivity</h2>
+          <div class="tw"><table><thead><tr><th>Row</th><th>Type</th><th>What it does</th></tr></thead><tbody><tr><td>Wi-Fi</td><td>Switch</td><td><strong>A</strong> turns the radio on or off. It reconnects to the saved network when switched on</td></tr><tr><td>Network</td><td>Page</td><td>Shows the connected network (<em>Off</em>, <em>Choose</em> or <em>Not connected</em> otherwise) and opens the network list</td></tr><tr><td>Forget network</td><td>Action</td><td>Deletes the saved network and password</td></tr></tbody></table></div>
+          <p>
+            In the network list, <strong>A</strong> connects, <strong>X</strong>
+            scans again and <strong>B</strong> goes back. Secured networks ask
+            for the password on an on-screen keyboard (8 to 63 characters).
+            The saved network is kept in <code>config/wifi.conf</code> on the
+            SHARE partition as plain text, so it survives reboots.
+          </p>
+          <p>
+            Wi-Fi is online-only for downloading cores; there is no SSH server
+            or file transfer over the network. The Wi-Fi driver is brought up
+            for the TrimUI Smart Pro&rsquo;s radio. If the page cannot start it, the
+            status line says why (<em>No Wi-Fi driver in this image</em>,
+            <em>driver failed to load</em> or <em>no radio</em>) and writes
+            <code>logs/wifi.log</code>.
+          </p>
+          <h2 id="core-installer">Core Installer (home button: Cores)</h2>
+          <p>
+            Lists every core RG OS has a system for. The first row,
+            <strong>Install all (download missing)</strong>, installs every
+            core that is missing. Each core row shows its state:
+          </p>
+          <div class="tw"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>Installed</td><td>In <code>cores/</code>, games for this system can start. <strong>X</strong> removes it</td></tr><tr><td>Ready</td><td>A valid package is waiting in <code>cores/install/</code>; <strong>A</strong> installs it</td></tr><tr><td>Download</td><td>Not installed, and you are online; <strong>A</strong> downloads and installs it</td></tr><tr><td>Not installed</td><td>Not installed and not online</td></tr><tr><td>Bad file</td><td>The file in <code>cores/install/</code> is not an aarch64 libretro core and is refused</td></tr></tbody></table></div>
+          <ul>
+            <li>The cores that ship in the image are installed once, on the first launcher start with SHARE mounted. A core you remove stays removed.</li>
+            <li>To add a core without Wi-Fi, copy its aarch64 <code>&lt;name&gt;_libretro.so</code> into <code>cores/install/</code> on a PC and install it from this page. Only cores for systems in <a href="systems.html">Supported systems</a> are listed.</li>
+            <li>Downloads come from the libretro buildbot (<code>buildbot.libretro.com/nightly/linux/aarch64/latest/</code>). To use another mirror, put its URL on the first line of <code>config/cores.url</code>.</li>
+            <li><em>Certificate error: is the clock right?</em> means the system time is wrong. Set the timezone and let the clock settle, then try again.</li>
+          </ul>
           <h2 id="saving">Where settings are saved</h2>
           <p>
             Settings are stored in <code>config/rgos.cfg</code> (keys
@@ -86,7 +117,7 @@
             <code>flipy</code>, <code>clock12</code> and
             <code>brightness</code>, plus <code>theme</code>,
             <code>homecols</code>, <code>homehide</code> and
-            <code>homeorder</code> once you change them from the default), so
+            <code>homeorder</code> once you change them from the default). Wi-Fi is stored separately in <code>config/wifi.conf</code>, so
             they survive reboots and re-flashing.
             If the SHARE partition is not mounted, the screen says
             <em>Not saved (no SHARE partition): this session only</em> and the
